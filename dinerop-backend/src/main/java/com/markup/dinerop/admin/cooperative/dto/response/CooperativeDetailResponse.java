@@ -1,6 +1,8 @@
 package com.markup.dinerop.admin.cooperative.dto.response;
 
 import java.math.BigDecimal;
+import java.util.List;
+import com.markup.dinerop.cooperative.dto.CooperativeBranchDto;
 
 public record CooperativeDetailResponse(
 
@@ -26,7 +28,9 @@ public record CooperativeDetailResponse(
 
         BigDecimal montoMaximoCredito,
 
-        BigDecimal tasaAnual
+        BigDecimal tasaAnual,
+
+        List<CooperativeBranchDto> sucursales
 
 ) {
 }

@@ -6,6 +6,7 @@ import com.markup.dinerop.auth.dto.InvitationActivationRequest;
 import com.markup.dinerop.auth.entity.*;
 import com.markup.dinerop.auth.repository.*;
 import com.markup.dinerop.cooperative.domain.repository.CooperativeRepository;
+import com.markup.dinerop.cooperative.domain.repository.CooperativeBranchRepository;
 import com.markup.dinerop.notification.service.NotificationService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +25,7 @@ public class InvitationService {
     private static final SecureRandom RANDOM = new SecureRandom();
     private final UserRepository users;
     private final CooperativeRepository cooperatives;
+    private final CooperativeBranchRepository branches;
     private final CooperativeInvitationRepository invitations;
     private final PasswordEncoder passwordEncoder;
     private final NotificationService notifications;
@@ -31,9 +33,14 @@ public class InvitationService {
     @Transactional
     public User invite(CreateUserRequest request) {
         String email = request.email().trim().toLowerCase(Locale.ROOT);
+        var accessLevel = request.cooperativeAccessLevel() == null ? CooperativeAccessLevel.COOPERATIVE_ADMIN : request.cooperativeAccessLevel();
+        var branchIds = request.branchIds() == null ? Set.<Long>of() : request.branchIds();
         if (request.role() == Role.COOPERATIVE) {
             if (request.cooperativaId() == null) throw new IllegalArgumentException("Selecciona una cooperativa.");
             cooperatives.findById(request.cooperativaId()).orElseThrow(() -> new EntityNotFoundException("Cooperativa no encontrada."));
+            if (accessLevel == CooperativeAccessLevel.BRANCH_USER && branchIds.isEmpty()) throw new IllegalArgumentException("Asigna al menos una sucursal al usuario.");
+            var validIds = branches.findByCooperativaIdOrderById(request.cooperativaId()).stream().map(b -> b.getId()).collect(java.util.stream.Collectors.toSet());
+            if (!validIds.containsAll(branchIds)) throw new IllegalArgumentException("Una o más sucursales no pertenecen a la cooperativa seleccionada.");
         } else if (request.cooperativaId() != null) {
             throw new IllegalArgumentException("Solo los usuarios COOPERATIVE pueden asociarse a una cooperativa.");
         }
@@ -41,6 +48,10 @@ public class InvitationService {
         if ("ACTIVE".equals(user.getStatus())) throw new IllegalArgumentException("El correo ya pertenece a una cuenta activa.");
         if ("DISABLED".equals(user.getStatus())) throw new IllegalArgumentException("No se puede invitar una cuenta deshabilitada.");
         user.setRole(request.role()); user.setCooperativaId(request.cooperativaId());
+        user.setCooperativeAccessLevel(request.role() == Role.COOPERATIVE ? accessLevel : CooperativeAccessLevel.COOPERATIVE_ADMIN);
+        user.setAssignedBranchIds(request.role() == Role.COOPERATIVE ? new HashSet<>(branchIds) : new HashSet<>());
+        user.setCooperativeAccessLevel(request.role() == Role.COOPERATIVE && request.cooperativeAccessLevel() != null ? request.cooperativeAccessLevel() : CooperativeAccessLevel.COOPERATIVE_ADMIN);
+        user.setAssignedBranchIds(request.role() == Role.COOPERATIVE ? new HashSet<>(request.branchIds() == null ? Set.of() : request.branchIds()) : new HashSet<>());
         user.setFirstName(request.firstName().trim()); user.setLastName(request.lastName().trim()); user.setPhone(request.phone());
         user.setActive(false); user.setStatus("PENDING_ACTIVATION");
         user = users.save(user);

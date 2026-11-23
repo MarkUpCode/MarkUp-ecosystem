@@ -22,6 +22,17 @@ export interface Cooperative {
 
     montoMaximoCredito: number;
 
+    sucursales: CooperativeBranch[];
+
+}
+
+export interface CooperativeBranch {
+    id?: number | null;
+    nombre: string;
+    ciudad: string;
+    provincia: string;
+    direccion?: string | null;
+    telefono?: string | null;
 }
 
 export interface CooperativeListItem {
@@ -81,6 +92,8 @@ export interface CreateCooperativeRequest {
     montoMaximoCredito: number;
 
     tasaAnual?: number;
+
+    sucursales?: CooperativeBranch[];
 
 }
 

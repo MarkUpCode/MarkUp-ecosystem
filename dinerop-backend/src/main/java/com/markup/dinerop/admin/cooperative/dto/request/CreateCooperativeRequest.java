@@ -6,6 +6,8 @@ import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
+import java.util.List;
+import com.markup.dinerop.cooperative.dto.CooperativeBranchDto;
 
 public record CreateCooperativeRequest(
 
@@ -33,7 +35,9 @@ public record CreateCooperativeRequest(
 
         @DecimalMin(value = "0.001", message = "La tasa anual debe ser mayor que cero")
         @DecimalMax(value = "100.000", message = "La tasa anual no puede superar el 100%")
-        BigDecimal tasaAnual
+        BigDecimal tasaAnual,
+
+        List<CooperativeBranchDto> sucursales
 
 ) {
 }

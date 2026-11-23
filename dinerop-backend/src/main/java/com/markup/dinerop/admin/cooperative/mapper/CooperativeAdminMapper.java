@@ -8,6 +8,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 import com.markup.dinerop.admin.cooperative.dto.request.CreateCooperativeRequest;
 import com.markup.dinerop.admin.cooperative.dto.request.UpdateCooperativeRequest;
+import com.markup.dinerop.cooperative.dto.CooperativeBranchDto;
+import java.util.List;
 
 
 @Component
@@ -37,7 +39,8 @@ public class CooperativeAdminMapper {
 
     public CooperativeDetailResponse toDetail(
             Cooperative cooperative,
-            BigDecimal tasaAnual
+            BigDecimal tasaAnual,
+            List<CooperativeBranchDto> sucursales
     ) {
 
         return new CooperativeDetailResponse(
@@ -64,7 +67,8 @@ public class CooperativeAdminMapper {
 
                 cooperative.getMontoMaximoCredito(),
 
-                tasaAnual
+                tasaAnual,
+                sucursales
 
         );
 

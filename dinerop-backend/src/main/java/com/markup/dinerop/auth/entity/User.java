@@ -10,6 +10,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
 
 @Entity
 @Table(name = "users")
@@ -49,6 +51,17 @@ public class User implements UserDetails {
     @Column(name = "cooperativa_id")
     private Long cooperativaId;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "cooperative_access_level", nullable = false, length = 30)
+    @Builder.Default
+    private CooperativeAccessLevel cooperativeAccessLevel = CooperativeAccessLevel.COOPERATIVE_ADMIN;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "user_cooperative_branch_access", joinColumns = @JoinColumn(name = "user_id"))
+    @Column(name = "branch_id")
+    @Builder.Default
+    private Set<Long> assignedBranchIds = new HashSet<>();
+
     @Column(name = "first_name", length = 100)
     private String firstName;
 
@@ -77,6 +90,13 @@ public class User implements UserDetails {
     @Override
     public boolean isEnabled() {
         return Boolean.TRUE.equals(active) && "ACTIVE".equals(status);
+    }
+
+    @PrePersist
+    @PreUpdate
+    private void applyCooperativeAccessDefaults() {
+        if (cooperativeAccessLevel == null) cooperativeAccessLevel = CooperativeAccessLevel.COOPERATIVE_ADMIN;
+        if (assignedBranchIds == null) assignedBranchIds = new HashSet<>();
     }
 }
 

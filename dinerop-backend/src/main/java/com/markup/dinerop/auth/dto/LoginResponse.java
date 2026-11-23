@@ -3,6 +3,7 @@ package com.markup.dinerop.auth.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import java.util.Set;
 
 @Data
 @AllArgsConstructor
@@ -20,6 +21,9 @@ public class LoginResponse {
         private String email;
         private String role;
         private String status; // PENDING_ACTIVATION | ACTIVE | BLOCKED
+        private Long cooperativaId;
+        private String cooperativeAccessLevel;
+        private Set<Long> branchIds;
     }
 }
 

@@ -3,6 +3,7 @@ package com.markup.dinerop.cooperative.dto;
 import lombok.Data;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Data
 public class CooperativeDto {
@@ -16,5 +17,6 @@ public class CooperativeDto {
     private String logoUrl;
     private Double calificacion;
     private BigDecimal montoMaximoCredito;
+    private List<CooperativeBranchDto> sucursales;
 
 }

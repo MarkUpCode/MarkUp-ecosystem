@@ -1,6 +1,7 @@
 package com.markup.dinerop.credit.infrastructure.web;
 
 import com.markup.dinerop.auth.entity.User;
+import com.markup.dinerop.auth.service.CooperativeAccessService;
 import com.markup.dinerop.credit.domain.service.*;
 import com.markup.dinerop.credit.dto.ClientCreditResponseDto;
 import com.markup.dinerop.credit.dto.CooperativeDecisionRequestDto;
@@ -43,6 +44,7 @@ public class CreditController {
             private final CreditProcessEventRepository creditProcessEventRepository;
             private final SolicitudCooperativaRepository solicitudCooperativaRepository;
     private final OnboardingService onboardingService;
+    private final CooperativeAccessService cooperativeAccessService;
 
 
 
@@ -130,7 +132,7 @@ public class CreditController {
     ) {
         Long cooperativaId = user.getCooperativaId();
         return ResponseEntity.ok(
-                cooperativeCreditQueryService.getRequestsForCooperative(cooperativaId)
+                cooperativeCreditQueryService.getRequestsForCooperative(user)
         );
     }
 
@@ -143,6 +145,7 @@ public class CreditController {
             @AuthenticationPrincipal User user
     ) {
         Long cooperativaId = user.getCooperativaId();
+        cooperativeAccessService.requireRequestAccess(user, solicitudId);
 
         cooperativeCreditDecisionService.decide(
                 solicitudId,
@@ -166,6 +169,7 @@ public class CreditController {
             @PathVariable Long solicitudId,
             @AuthenticationPrincipal User user
     ) {
+        cooperativeAccessService.requireRequestAccess(user, solicitudId);
         return ResponseEntity.ok(
                 cooperativeCreditDecisionService.getOfferDefaults(
                         solicitudId,
@@ -184,6 +188,7 @@ public class CreditController {
             @AuthenticationPrincipal User user,
             @RequestBody(required = false) List<com.markup.dinerop.credit.dto.CreditRequirementDto> requisitos
     ) {
+        cooperativeAccessService.requireRequestAccess(user, solicitudId);
         Long cooperativaId = user.getCooperativaId();
 
         creditService.solicitarGarante(
@@ -204,6 +209,7 @@ public class CreditController {
             @Valid @RequestBody GuaranteeDecisionRequestDto dto,
             @AuthenticationPrincipal User user
     ) {
+        cooperativeAccessService.requireRequestAccess(user, solicitudId);
         creditService.decidirGarante(
                 solicitudId,
                 user.getCooperativaId(),
@@ -224,6 +230,7 @@ public class CreditController {
             @PathVariable Long solicitudId,
             @AuthenticationPrincipal User user
     ) {
+        cooperativeAccessService.requireRequestAccess(user, solicitudId);
         return ResponseEntity.ok(creditService.getGuarantorHistoryForCooperative(solicitudId, user.getCooperativaId()));
     }
 
@@ -243,6 +250,7 @@ public class CreditController {
             @PathVariable Long solicitudId,
             @AuthenticationPrincipal User user
     ) {
+        cooperativeAccessService.requireRequestAccess(user, solicitudId);
         var solicitudCooperativa = solicitudCooperativaRepository
                 .findBySolicitudIdAndCooperativaId(solicitudId, user.getCooperativaId())
                 .orElseThrow(() -> new org.springframework.security.access.AccessDeniedException(

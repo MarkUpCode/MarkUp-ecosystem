@@ -1,10 +1,12 @@
 package com.markup.dinerop.cooperative.domain.service;
 
 import com.markup.dinerop.cooperative.domain.entity.Cooperative;
+import com.markup.dinerop.cooperative.domain.entity.CooperativeBranch;
 import com.markup.dinerop.cooperative.domain.entity.CooperativeRate;
 import com.markup.dinerop.cooperative.domain.entity.CreditProductCategory;
 import com.markup.dinerop.cooperative.domain.entity.enums.CreditType;
 import com.markup.dinerop.cooperative.domain.repository.CooperativeRateRepository;
+import com.markup.dinerop.cooperative.domain.repository.CooperativeBranchRepository;
 import com.markup.dinerop.cooperative.domain.repository.CooperativeRepository;
 import com.markup.dinerop.cooperative.dto.CooperativeDto;
 import com.markup.dinerop.cooperative.dto.CooperativeRateDto;
@@ -25,6 +27,7 @@ public class CooperativeService {
 
     private final CooperativeRepository cooperativeRepository;
     private final CooperativeRateRepository cooperativeRateRepository;
+    private final CooperativeBranchRepository branchRepository;
     private final FinancialProductService financialProductService;
 
     public List<CooperativeDto> getAll() {
@@ -35,14 +38,14 @@ public class CooperativeService {
     }
 
     public List<CooperativeDto> findByCity(String city) {
-        return cooperativeRepository.findByCiudadIgnoreCase(city)
+        return cooperativeRepository.findAllById(branchRepository.findByCiudadIgnoreCase(city).stream().map(b -> b.getCooperativaId()).distinct().toList())
                 .stream()
                 .map(this::toDto)
                 .toList();
     }
 
     public List<CooperativeDto> findByProvince(String province) {
-        return cooperativeRepository.findByProvinciaIgnoreCase(province)
+        return cooperativeRepository.findAllById(branchRepository.findByProvinciaIgnoreCase(province).stream().map(b -> b.getCooperativaId()).distinct().toList())
                 .stream()
                 .map(this::toDto)
                 .toList();
@@ -75,13 +78,21 @@ public class CooperativeService {
         );
 
         cooperative = cooperativeRepository.save(cooperative);
+        CooperativeBranch primaryBranch = new CooperativeBranch();
+        primaryBranch.setCooperativaId(cooperative.getId());
+        primaryBranch.setNombre("Sede principal");
+        primaryBranch.setCiudad(cooperative.getCiudad());
+        primaryBranch.setProvincia(cooperative.getProvincia());
+        primaryBranch.setDireccion(cooperative.getDireccion());
+        primaryBranch.setTelefono(cooperative.getTelefono());
+        branchRepository.save(primaryBranch);
         createDefaultRates(cooperative.getId(), dto.getTasaAnual());
 
         return toDto(cooperative);
     }
 
     public List<InternalCooperativeDto> findInternalByCity(String city) {
-        return cooperativeRepository.findByCiudadIgnoreCase(city)
+        return cooperativeRepository.findAllById(branchRepository.findByCiudadIgnoreCase(city).stream().map(b -> b.getCooperativaId()).distinct().toList())
                 .stream()
                 .map(this::toInternalDto)
                 .toList();
@@ -118,14 +129,15 @@ public class CooperativeService {
         if (eligibleProductCooperativeIds.isEmpty()) return List.of();
 
         List<Cooperative> candidates;
+        List<Long> eligibleIds = eligibleProductCooperativeIds.stream().toList();
         if (!safeCity.isBlank() && !safeProvince.isBlank()) {
-            candidates = cooperativeRepository.findByCiudadIgnoreCaseAndProvinciaIgnoreCase(safeCity, safeProvince);
+            candidates = cooperativeRepository.findAllById(branchRepository.findByCiudadIgnoreCaseAndProvinciaIgnoreCaseAndCooperativaIdIn(safeCity, safeProvince, eligibleIds).stream().map(b -> b.getCooperativaId()).distinct().toList());
         } else if (!safeCity.isBlank()) {
-            candidates = cooperativeRepository.findByCiudadIgnoreCase(safeCity);
+            candidates = cooperativeRepository.findAllById(branchRepository.findByCiudadIgnoreCase(safeCity).stream().map(b -> b.getCooperativaId()).filter(eligibleProductCooperativeIds::contains).distinct().toList());
         } else if (!safeProvince.isBlank()) {
-            candidates = cooperativeRepository.findByProvinciaIgnoreCase(safeProvince);
+            candidates = cooperativeRepository.findAllById(branchRepository.findByProvinciaIgnoreCase(safeProvince).stream().map(b -> b.getCooperativaId()).filter(eligibleProductCooperativeIds::contains).distinct().toList());
         } else {
-            candidates = cooperativeRepository.findAll();
+            candidates = cooperativeRepository.findAllById(eligibleIds);
         }
 
         return candidates.stream()
@@ -197,6 +209,8 @@ public class CooperativeService {
         dto.setLogoUrl(cooperative.getLogoUrl());
         dto.setCalificacion(cooperative.getCalificacion());
         dto.setMontoMaximoCredito(cooperative.getMontoMaximoCredito());
+        dto.setSucursales(branchRepository.findByCooperativaIdOrderById(cooperative.getId()).stream()
+                .map(b -> new com.markup.dinerop.cooperative.dto.CooperativeBranchDto(b.getId(), b.getNombre(), b.getCiudad(), b.getProvincia(), b.getDireccion(), b.getTelefono())).toList());
         return dto;
     }
 

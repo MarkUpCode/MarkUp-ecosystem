@@ -5,6 +5,9 @@ const LEGACY_TOKEN_KEYS = ["access_token", "accessToken", "token"] as const;
 export type AuthUser = Record<string, unknown> & {
   role?: string;
   name?: string;
+  cooperativeAccessLevel?: "COOPERATIVE_ADMIN" | "BRANCH_USER";
+  branchIds?: number[];
+  cooperativaId?: number;
 };
 
 function normalizeToken(value: string) {

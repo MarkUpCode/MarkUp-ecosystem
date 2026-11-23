@@ -28,7 +28,9 @@ public class UserAdminMapper {
                 user.getStatus(),
                 user.getActive(),
                 user.getCooperativaId(),
-                user.getCreatedAt()
+                user.getCreatedAt(),
+                user.getCooperativeAccessLevel(),
+                user.getAssignedBranchIds()
         );
     }
 

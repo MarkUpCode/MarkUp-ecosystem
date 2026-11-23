@@ -13,6 +13,9 @@ import com.markup.dinerop.onboarding.infrastructure.repository.PersonaOnboarding
 import com.markup.dinerop.onboarding.infrastructure.repository.SolicitudOnboardingRepository;
 import com.markup.dinerop.auth.repository.UserPreRegistrationRepository;
 import com.markup.dinerop.auth.repository.UserRepository;
+import com.markup.dinerop.auth.entity.User;
+import com.markup.dinerop.auth.service.CooperativeAccessService;
+import org.springframework.security.access.AccessDeniedException;
 
 @Service
 @RequiredArgsConstructor
@@ -23,10 +26,21 @@ public class CooperativeCreditQueryService {
     private final PersonaOnboardingRepository personaOnboardingRepository;
     private final UserPreRegistrationRepository preRegistrationRepository;
     private final UserRepository userRepository;
+    private final CooperativeAccessService cooperativeAccessService;
 
     @Transactional(readOnly = true)
     public List<CooperativeCreditRequestItemDto> getRequestsForCooperative(Long cooperativaId) {
         return solicitudCooperativaRepository.findRequestsByCooperativaId(cooperativaId);
+    }
+
+    @Transactional(readOnly = true)
+    public List<CooperativeCreditRequestItemDto> getRequestsForCooperative(User user) {
+        var all = getRequestsForCooperative(user.getCooperativaId());
+        if (cooperativeAccessService.hasCooperativeWideAccess(user)) return all;
+        return all.stream().filter(item -> {
+            try { cooperativeAccessService.requireRequestAccess(user, item.solicitudId()); return true; }
+            catch (AccessDeniedException denied) { return false; }
+        }).toList();
     }
 
     private CooperativeCreditRequestItemDto withApplicant(CooperativeCreditRequestItemDto item) {

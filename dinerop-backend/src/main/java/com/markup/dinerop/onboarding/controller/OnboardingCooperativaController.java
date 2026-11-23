@@ -1,6 +1,7 @@
 package com.markup.dinerop.onboarding.controller;
 
 import com.markup.dinerop.auth.entity.User;
+import com.markup.dinerop.auth.service.CooperativeAccessService;
 import com.markup.dinerop.onboarding.application.usecase.ObtenerOnboardingUnificadoUseCase;
 import com.markup.dinerop.onboarding.application.usecase.SolicitarGaranteUseCase;
 import com.markup.dinerop.onboarding.dto.response.OnboardingUnificadoResponse;
@@ -25,6 +26,7 @@ public class OnboardingCooperativaController {
     private final SolicitudCooperativaRepository solicitudCooperativaRepository;
     private final CreditRequestRepository creditRequestRepository;
     private final SolicitudOnboardingRepository solicitudOnboardingRepository;
+    private final CooperativeAccessService cooperativeAccessService;
 
     @PostMapping("/{solicitudId}/solicitar-garante")
     @PreAuthorize("hasRole('COOPERATIVE')")
@@ -32,6 +34,7 @@ public class OnboardingCooperativaController {
             @PathVariable Long solicitudId,
             @AuthenticationPrincipal User user
     ) {
+        cooperativeAccessService.requireRequestAccess(user, solicitudId);
         return mapper.toOnboardingUnificadoResponse(
                 solicitarGaranteUC.execute(solicitudId, user.getCooperativaId())
         );
@@ -43,6 +46,7 @@ public class OnboardingCooperativaController {
             @PathVariable Long solicitudId,
             @AuthenticationPrincipal User user
     ) {
+        cooperativeAccessService.requireRequestAccess(user, solicitudId);
         if (!solicitudCooperativaRepository.existsBySolicitudIdAndCooperativaId(
                 solicitudId,
                 user.getCooperativaId()

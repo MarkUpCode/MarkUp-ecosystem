@@ -26,7 +26,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/credits/cooperative/me")
-@PreAuthorize("hasRole('COOPERATIVE')")
+@PreAuthorize("hasRole('COOPERATIVE') and @cooperativeAccessService.hasCooperativeWideAccess(principal)")
 public class CooperativeInvestmentController {
     private final FinancialProductService financialProductService;
     private final FinancialProductRepository productRepository;

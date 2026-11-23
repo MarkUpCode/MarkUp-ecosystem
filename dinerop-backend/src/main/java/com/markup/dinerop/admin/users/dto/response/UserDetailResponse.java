@@ -3,6 +3,8 @@ package com.markup.dinerop.admin.users.dto.response;
 import com.markup.dinerop.auth.entity.Role;
 
 import java.time.LocalDateTime;
+import com.markup.dinerop.auth.entity.CooperativeAccessLevel;
+import java.util.Set;
 
 public record UserDetailResponse(
 
@@ -18,7 +20,11 @@ public record UserDetailResponse(
 
         Long cooperativaId,
 
-        LocalDateTime createdAt
+        LocalDateTime createdAt,
+
+        CooperativeAccessLevel cooperativeAccessLevel,
+
+        Set<Long> branchIds
 
 ) {
 }

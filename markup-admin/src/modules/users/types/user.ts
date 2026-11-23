@@ -56,6 +56,8 @@ export interface InviteUserRequest {
   phone?: string;
   role: UserRole;
   cooperativaId?: number | null;
+  cooperativeAccessLevel?: "COOPERATIVE_ADMIN" | "BRANCH_USER";
+  branchIds?: number[];
 }
 
 export interface ChangeStatusRequest {

@@ -4,6 +4,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
+import java.util.List;
+import com.markup.dinerop.cooperative.dto.CooperativeBranchDto;
 
 public record UpdateCooperativeRequest(
 
@@ -27,7 +29,9 @@ public record UpdateCooperativeRequest(
         Double calificacion,
 
         @NotNull
-        BigDecimal montoMaximoCredito
+        BigDecimal montoMaximoCredito,
+
+        List<CooperativeBranchDto> sucursales
 
 ) {
 }

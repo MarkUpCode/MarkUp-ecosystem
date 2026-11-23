@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Activity, AlertCircle, BarChart3, Bell, CheckCircle2, ChevronRight, Coins,
-  Clock3, FileCheck2, FileText, LayoutDashboard, LogOut, Menu, Search,
+  Building2, Clock3, FileCheck2, FileText, LayoutDashboard, LogOut, Menu, Search,
   Settings2, ShieldCheck, SlidersHorizontal, TrendingUp, User, Users, X,
 } from "lucide-react";
 import type { CooperativeCreditRequest, CooperativeOfferDefaults, CreditRequirement } from "../types/credit";
@@ -17,10 +17,11 @@ import RejectGuarantorModal from "../components/credit/RejectGuarantorModal";
 import CooperativeNotificationCenter from "../components/cooperative/CooperativeNotificationCenter";
 import CooperativeInvestmentsPanel from "../components/investment/CooperativeInvestmentsPanel";
 import CooperativeCreditProductsPanel from "../components/credit/CooperativeCreditProductsPanel";
+import CooperativeBranchesPanel from "../components/cooperative/CooperativeBranchesPanel";
 import { useCooperativeLiveUpdates, type CooperativeNotification } from "../hooks/useCooperativeLiveUpdates";
 
 type Filter = "all" | CreditEstado;
-type Section = "overview" | "requests" | "credit-products" | "investments" | "analytics" | "settings";
+type Section = "overview" | "requests" | "credit-products" | "investments" | "analytics" | "branches" | "settings";
 type Stats = { total: number; pending: number; approved: number; rejected: number };
 
 const navItems: { id: Section; label: string; icon: typeof LayoutDashboard }[] = [
@@ -29,11 +30,13 @@ const navItems: { id: Section; label: string; icon: typeof LayoutDashboard }[] =
   { id: "credit-products", label: "Créditos", icon: Coins },
   { id: "investments", label: "Inversiones", icon: TrendingUp },
   { id: "analytics", label: "Rendimiento", icon: BarChart3 },
+  { id: "branches", label: "Sucursales", icon: Building2 },
   { id: "settings", label: "Configuración", icon: Settings2 },
 ];
 
 export default function DashboardCooperative() {
   const { user, logout } = useAuth();
+  const canManageCooperative = user?.cooperativeAccessLevel !== "BRANCH_USER";
   const { requests, isLoading, connectionError, lastUpdatedAt, notifications, unreadCount, markRead, markAllRead, refresh } = useCooperativeLiveUpdates();
   const [section, setSection] = useState<Section>("overview");
   const [filter, setFilter] = useState<Filter>("all");
@@ -128,13 +131,13 @@ export default function DashboardCooperative() {
     <div className="flex min-h-screen">
       <aside className={`fixed inset-y-0 left-0 z-50 flex w-[272px] -translate-x-full flex-col bg-[#10283f] text-white transition-transform duration-300 lg:static lg:translate-x-0 ${sidebarOpen ? "translate-x-0" : ""}`}>
         <div className="flex h-24 items-center gap-3 border-b border-white/10 px-7"><div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#d6ad61] text-xl font-black text-[#10283f]">D</div><div><p className="text-lg font-extrabold">DINEROP</p><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-300">Panel cooperativo</p></div><button onClick={() => setSidebarOpen(false)} className="ml-auto lg:hidden" aria-label="Cerrar menú"><X /></button></div>
-        <div className="px-5 py-7"><p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#b8cbd2]">Centro de operaciones</p><nav className="space-y-1">{navItems.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => openSection(id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold transition ${section === id ? "bg-[#f7f9fa] text-[#173b57]" : "text-slate-200 hover:bg-white/10"}`}><Icon className="h-[18px] w-[18px]" />{label}{id === "requests" && stats.pending > 0 && <span className="ml-auto rounded-full bg-[#d6ad61] px-2 py-0.5 text-[10px] font-black text-[#10283f]">{stats.pending}</span>}</button>)}</nav></div>
+        <div className="px-5 py-7"><p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#b8cbd2]">Centro de operaciones</p><nav className="space-y-1">{navItems.filter((item) => canManageCooperative || !["credit-products", "investments", "branches"].includes(item.id)).map(({ id, label, icon: Icon }) => <button key={id} onClick={() => openSection(id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold transition ${section === id ? "bg-[#f7f9fa] text-[#173b57]" : "text-slate-200 hover:bg-white/10"}`}><Icon className="h-[18px] w-[18px]" />{label}{id === "requests" && stats.pending > 0 && <span className="ml-auto rounded-full bg-[#d6ad61] px-2 py-0.5 text-[10px] font-black text-[#10283f]">{stats.pending}</span>}</button>)}</nav></div>
         <div className="mt-auto p-5"><div className="rounded-2xl border border-white/10 bg-white/5 p-4"><div className="flex items-center gap-2 text-xs font-semibold text-slate-200"><ShieldCheck className="h-4 w-4 text-[#d6ad61]" />Entorno seguro</div><p className="mt-3 text-xs leading-5 text-slate-300/80">Gestiona solicitudes y acompaña cada decisión con información clara.</p></div><button onClick={logout} className="mt-5 flex items-center gap-3 px-3 py-3 text-sm font-semibold text-slate-200 hover:text-white"><LogOut className="h-4 w-4" />Cerrar sesión</button></div>
       </aside>
       {sidebarOpen && <button className="fixed inset-0 z-40 bg-slate-950/50 lg:hidden" onClick={() => setSidebarOpen(false)} aria-label="Cerrar menú" />}
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-xl sm:px-7"><div className="flex items-center gap-3"><button onClick={() => setSidebarOpen(true)} className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-slate-600 lg:hidden" aria-label="Abrir menú"><Menu className="h-5 w-5" /></button><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{navItems.find((item) => item.id === section)?.label}</p><h1 className="text-xl font-extrabold tracking-tight text-[#173b57] sm:text-2xl">Hola, {String(user?.name ?? "equipo").split(" ")[0]}</h1></div></div><div className="flex items-center gap-3"><div className="hidden text-right sm:block"><p className={`text-[11px] font-semibold ${connectionError ? "text-amber-700" : "text-emerald-700"}`}>{connectionError ? "Sin conexión con el servidor" : "Actualización automática activa"}</p><p className="text-[10px] text-slate-400">{lastUpdatedAt ? `Actualizado ${new Date(lastUpdatedAt).toLocaleTimeString("es-EC", { hour: "2-digit", minute: "2-digit" })}` : "Conectando…"}</p></div><CooperativeNotificationCenter notifications={notifications} unreadCount={unreadCount} onMarkRead={markRead} onMarkAllRead={markAllRead} onOpenNotification={(notification) => { setFilter("all"); setSearch(String(notification.requestId)); openSection("requests"); }} /><div className="hidden items-center gap-3 border-l border-slate-200 pl-4 sm:flex"><div className="grid h-10 w-10 place-items-center rounded-xl bg-[#edf3f4] text-[#1f6577]"><Users className="h-5 w-5" /></div><div><p className="max-w-[150px] truncate text-sm font-bold">{String(user?.name ?? "Cooperativa")}</p><p className="text-xs text-slate-500">Cuenta cooperativa</p></div></div></div></header>
-        <main className="mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-7 sm:py-8">{actionError && <div className="mb-6 flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"><AlertCircle className="h-5 w-5" />{actionError}</div>}{section === "overview" && <Overview requests={requests} stats={stats} isLoading={isLoading} onOpenRequests={() => openSection("requests")} onViewApplicant={viewApplicant} onPreApprove={openPreApproval} />}{section === "requests" && <RequestsView requests={filteredRequests} stats={stats} isLoading={isLoading} filter={filter} search={search} setFilter={setFilter} setSearch={setSearch} processingId={processingId} onViewApplicant={viewApplicant} onPreApprove={openPreApproval} onReject={setRejectingId} />}{section === "credit-products" && <CooperativeCreditProductsPanel />}{section === "investments" && <CooperativeInvestmentsPanel />}{section === "analytics" && <Analytics stats={stats} />}{section === "settings" && <SettingsView name={String(user?.name ?? "Cooperativa")} />}</main>
+        <main className="mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-7 sm:py-8">{actionError && <div className="mb-6 flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"><AlertCircle className="h-5 w-5" />{actionError}</div>}{section === "overview" && <Overview requests={requests} stats={stats} isLoading={isLoading} onOpenRequests={() => openSection("requests")} onViewApplicant={viewApplicant} onPreApprove={openPreApproval} />}{section === "requests" && <RequestsView requests={filteredRequests} stats={stats} isLoading={isLoading} filter={filter} search={search} setFilter={setFilter} setSearch={setSearch} processingId={processingId} onViewApplicant={viewApplicant} onPreApprove={openPreApproval} onReject={setRejectingId} />}{section === "credit-products" && canManageCooperative && <CooperativeCreditProductsPanel />}{section === "investments" && canManageCooperative && <CooperativeInvestmentsPanel />}{section === "analytics" && <Analytics stats={stats} />}{section === "branches" && canManageCooperative && <CooperativeBranchesPanel />}{section === "settings" && <SettingsView name={String(user?.name ?? "Cooperativa")} />}</main>
       </div>
     </div>
     {selectedRequest && <PreApprovalModal open={showPreApproval} onClose={() => { setShowPreApproval(false); setSelectedRequest(null); }} solicitudId={selectedRequest.solicitudId} monto={selectedRequest.montoSolicitado} tipo={selectedRequest.tipo} defaults={offerDefaults} loadingDefaults={loadingOffer} onApproveWithoutGuarantee={(id, offer, requirements) => handleDecision(id, CreditDecision.PRE_APROBAR, offer, requirements)} onApproveWithGuarantee={requestGuarantee} isLoading={processingId === selectedRequest.solicitudId} />}

@@ -513,7 +513,10 @@ public class AuthService {
                 authenticatedUser.getIdUser(),
                 authenticatedUser.getEmail(),
                 authenticatedUser.getRole().name(),
-                authenticatedUser.getStatus()
+                authenticatedUser.getStatus(),
+                authenticatedUser.getCooperativaId(),
+                (authenticatedUser.getCooperativeAccessLevel() == null ? com.markup.dinerop.auth.entity.CooperativeAccessLevel.COOPERATIVE_ADMIN : authenticatedUser.getCooperativeAccessLevel()).name(),
+                authenticatedUser.getAssignedBranchIds()
         );
 
         return new LoginResponse(accessToken, userInfo);

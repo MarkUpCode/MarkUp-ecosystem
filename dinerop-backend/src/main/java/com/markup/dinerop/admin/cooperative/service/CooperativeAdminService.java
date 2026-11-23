@@ -9,6 +9,9 @@ import com.markup.dinerop.cooperative.domain.entity.CooperativeRate;
 import com.markup.dinerop.cooperative.domain.entity.enums.CreditType;
 import com.markup.dinerop.cooperative.domain.repository.CooperativeRateRepository;
 import com.markup.dinerop.cooperative.domain.repository.CooperativeRepository;
+import com.markup.dinerop.cooperative.domain.entity.CooperativeBranch;
+import com.markup.dinerop.cooperative.domain.repository.CooperativeBranchRepository;
+import com.markup.dinerop.cooperative.dto.CooperativeBranchDto;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -30,6 +33,7 @@ public class CooperativeAdminService {
     private final CooperativeRepository cooperativeRepository;
 
     private final CooperativeRateRepository cooperativeRateRepository;
+    private final CooperativeBranchRepository branchRepository;
 
     private final CooperativeAdminMapper mapper;
 
@@ -96,7 +100,7 @@ public class CooperativeAdminService {
                             new CooperativeNotFoundException(id)
                     );
 
-        return mapper.toDetail(cooperative, getStandardRate(cooperative.getId()));
+        return mapper.toDetail(cooperative, getStandardRate(cooperative.getId()), branchDtos(cooperative.getId()));
 
     }
 
@@ -108,15 +112,17 @@ public class CooperativeAdminService {
         Cooperative cooperative = mapper.toEntity(request);
 
         cooperative = cooperativeRepository.save(cooperative);
+        saveBranches(cooperative.getId(), request.sucursales(), cooperative);
 
         if (request.tasaAnual() != null) {
             createDefaultRates(cooperative.getId(), request.tasaAnual());
         }
 
-        return mapper.toDetail(cooperative, request.tasaAnual());
+        return mapper.toDetail(cooperative, request.tasaAnual(), branchDtos(cooperative.getId()));
 
     }
 
+    @Transactional
     public CooperativeDetailResponse updateCooperative(
 
             Long id,
@@ -133,7 +139,13 @@ public class CooperativeAdminService {
 
         cooperative = cooperativeRepository.save(cooperative);
 
-        return mapper.toDetail(cooperative, getStandardRate(cooperative.getId()));
+        if (request.sucursales() != null) {
+            if (request.sucursales().isEmpty()) throw new IllegalArgumentException("La cooperativa debe conservar al menos una sucursal.");
+            branchRepository.deleteAll(branchRepository.findByCooperativaIdOrderById(id));
+            saveBranches(id, request.sucursales(), cooperative);
+        }
+
+        return mapper.toDetail(cooperative, getStandardRate(cooperative.getId()), branchDtos(cooperative.getId()));
 
     }
 
@@ -168,6 +180,29 @@ public class CooperativeAdminService {
                 )
                 .map(CooperativeRate::getTasaAnual)
                 .orElse(null);
+    }
+
+    private void saveBranches(Long cooperativeId, java.util.List<CooperativeBranchDto> branches, Cooperative cooperative) {
+        var values = branches == null || branches.isEmpty()
+                ? java.util.List.of(new CooperativeBranchDto(null, "Sede principal", cooperative.getCiudad(), cooperative.getProvincia(), cooperative.getDireccion(), cooperative.getTelefono()))
+                : branches;
+        for (var dto : values) {
+            if (dto.nombre() == null || dto.nombre().isBlank() || dto.ciudad() == null || dto.ciudad().isBlank() || dto.provincia() == null || dto.provincia().isBlank())
+                throw new IllegalArgumentException("Cada sucursal debe tener nombre, ciudad y provincia.");
+            var branch = new CooperativeBranch();
+            branch.setCooperativaId(cooperativeId);
+            branch.setNombre(dto.nombre().trim());
+            branch.setCiudad(dto.ciudad().trim());
+            branch.setProvincia(dto.provincia().trim());
+            branch.setDireccion(dto.direccion());
+            branch.setTelefono(dto.telefono());
+            branchRepository.save(branch);
+        }
+    }
+
+    private java.util.List<CooperativeBranchDto> branchDtos(Long cooperativeId) {
+        return branchRepository.findByCooperativaIdOrderById(cooperativeId).stream()
+                .map(b -> new CooperativeBranchDto(b.getId(), b.getNombre(), b.getCiudad(), b.getProvincia(), b.getDireccion(), b.getTelefono())).toList();
     }
 
 }
