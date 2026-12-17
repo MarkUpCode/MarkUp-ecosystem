@@ -4,7 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/providers.dart';
 import '../../../core/widgets/cooperative_logo_marquee.dart';
-import '../../../shared/widgets/app_loader.dart';
+import '../../../shared/widgets/app_animated.dart';
+import '../../../shared/widgets/app_skeleton.dart';
 import '../../onboarding/presentation/onboarding_welcome_experience.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../investment/providers/investment_providers.dart';
@@ -133,14 +134,21 @@ class DashboardPage extends ConsumerWidget {
                         const SizedBox(height: 21),
                         const QuickActionsGrid(),
                         const SizedBox(height: 22),
-                        requests.when(
-                          data: (items) => RecentCreditActivity(
-                            requests: items,
-                            onViewAll: () => context.go('/requests'),
-                            onOpenRequest: (_) => context.go('/requests'),
+                        AppFadeSwitcher(
+                          child: requests.when(
+                            data: (items) => RecentCreditActivity(
+                              key: const ValueKey('activity-data'),
+                              requests: items,
+                              onViewAll: () => context.go('/requests'),
+                              onOpenRequest: (_) => context.go('/requests'),
+                            ),
+                            loading: () => const _ActivityLoadingState(
+                              key: ValueKey('activity-loading'),
+                            ),
+                            error: (_, _) => const SizedBox.shrink(
+                              key: ValueKey('activity-error'),
+                            ),
                           ),
-                          loading: () => const _ActivityLoadingState(),
-                          error: (_, _) => const SizedBox.shrink(),
                         ),
                       ],
                     ),
@@ -273,7 +281,7 @@ class _DashboardGreeting extends StatelessWidget {
 }
 
 class _ActivityLoadingState extends StatelessWidget {
-  const _ActivityLoadingState();
+  const _ActivityLoadingState({super.key});
 
   @override
   Widget build(BuildContext context) => Column(
@@ -288,15 +296,7 @@ class _ActivityLoadingState extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 10),
-      Container(
-        height: 82,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0xFFE8EDF3)),
-        ),
-        child: const Center(child: AppLoader(label: 'Cargando actividad...')),
-      ),
+      const AppShimmer(child: AppSkeletonCard(height: 82)),
     ],
   );
 }

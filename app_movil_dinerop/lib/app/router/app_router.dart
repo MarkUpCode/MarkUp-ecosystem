@@ -25,32 +25,8 @@ import '../../features/onboarding/presentation/onboarding_page.dart';
 import '../../features/profile/presentation/profile_page.dart';
 import '../../features/requests/presentation/requests_page.dart';
 import '../../features/welcome/presentation/welcome_page.dart';
+import '../../core/motion/app_page_transitions.dart';
 import '../shell/app_shell.dart';
-
-CustomTransitionPage<void> _fadePage({
-  required GoRouterState state,
-  required Widget child,
-}) {
-  return CustomTransitionPage<void>(
-    key: state.pageKey,
-    child: child,
-    transitionDuration: const Duration(milliseconds: 280),
-    reverseTransitionDuration: const Duration(milliseconds: 220),
-    transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      final fade = CurvedAnimation(parent: animation, curve: Curves.easeOut);
-      return FadeTransition(
-        opacity: fade,
-        child: SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(0.02, 0),
-            end: Offset.zero,
-          ).animate(fade),
-          child: child,
-        ),
-      );
-    },
-  );
-}
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final authController = ref.read(authControllerProvider);
@@ -104,95 +80,126 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      // Pantallas raíz del flujo público: fundido (sin jerarquía).
       GoRoute(
         path: '/splash',
         pageBuilder: (context, state) =>
-            _fadePage(state: state, child: const SplashPage()),
+            fadeThroughPage(state: state, child: const SplashPage()),
       ),
       GoRoute(
         path: '/welcome',
         pageBuilder: (context, state) =>
-            _fadePage(state: state, child: const WelcomePage()),
-      ),
-      GoRoute(
-        path: '/simulate-credit',
-        builder: (context, state) => const CreditSimulatorPage(),
-      ),
-
-      GoRoute(
-        path: '/simulate-investment',
-        builder: (context, state) => const InvestmentSimulatorPage(),
+            fadeThroughPage(state: state, child: const WelcomePage()),
       ),
       GoRoute(
         path: '/login',
         pageBuilder: (context, state) =>
-            _fadePage(state: state, child: const LoginPage()),
+            fadeThroughPage(state: state, child: const LoginPage()),
+      ),
+      // Pantallas que avanzan dentro de un flujo: deslizamiento lateral.
+      GoRoute(
+        path: '/simulate-credit',
+        pageBuilder: (context, state) =>
+            slidePage(state: state, child: const CreditSimulatorPage()),
+      ),
+      GoRoute(
+        path: '/simulate-investment',
+        pageBuilder: (context, state) =>
+            slidePage(state: state, child: const InvestmentSimulatorPage()),
       ),
       GoRoute(
         path: '/register',
-        builder: (context, state) => const RegisterPage(),
+        pageBuilder: (context, state) =>
+            slidePage(state: state, child: const RegisterPage()),
       ),
       GoRoute(
         path: '/register-investment',
-        builder: (context, state) => const InvestmentRegistrationPage(),
+        pageBuilder: (context, state) =>
+            slidePage(state: state, child: const InvestmentRegistrationPage()),
       ),
       GoRoute(
         path: '/activate',
-        builder: (context, state) =>
-            ActivationPage(token: state.uri.queryParameters['token']),
+        pageBuilder: (context, state) => slidePage(
+          state: state,
+          child: ActivationPage(token: state.uri.queryParameters['token']),
+        ),
       ),
       GoRoute(
         path: '/complete-registration',
-        builder: (context, state) =>
-            CompleteRegistrationPage(email: state.uri.queryParameters['email']),
+        pageBuilder: (context, state) => slidePage(
+          state: state,
+          child: CompleteRegistrationPage(
+            email: state.uri.queryParameters['email'],
+          ),
+        ),
       ),
       GoRoute(
         path: '/verify-registration',
-        builder: (context, state) => RegistrationVerificationPage(
-          email: state.uri.queryParameters['email'],
-          isInvestmentRegistration:
-              state.uri.queryParameters['flow'] == 'investment',
+        pageBuilder: (context, state) => slidePage(
+          state: state,
+          child: RegistrationVerificationPage(
+            email: state.uri.queryParameters['email'],
+            isInvestmentRegistration:
+                state.uri.queryParameters['flow'] == 'investment',
+          ),
         ),
       ),
       GoRoute(
         path: '/forgot-password',
-        builder: (context, state) => const ForgotPasswordPage(),
+        pageBuilder: (context, state) =>
+            slidePage(state: state, child: const ForgotPasswordPage()),
       ),
       GoRoute(
         path: '/reset-password',
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final email = state.uri.queryParameters['email'];
-          return email == null || email.isEmpty
-              ? const ForgotPasswordPage()
-              : ResetPasswordPage(email: email);
+          return slidePage(
+            state: state,
+            child: email == null || email.isEmpty
+                ? const ForgotPasswordPage()
+                : ResetPasswordPage(email: email),
+          );
         },
       ),
       GoRoute(
         path: '/pending-activation',
-        builder: (context, state) => PendingActivationPage(
-          email: state.uri.queryParameters['email'],
-          message: state.uri.queryParameters['message'],
+        pageBuilder: (context, state) => slidePage(
+          state: state,
+          child: PendingActivationPage(
+            email: state.uri.queryParameters['email'],
+            message: state.uri.queryParameters['message'],
+          ),
         ),
       ),
       GoRoute(
+        path: '/credit-bureau',
+        pageBuilder: (context, state) =>
+            slidePage(state: state, child: const CreditBureauPage()),
+      ),
+      // Formularios largos: suben como una hoja sobre la pantalla actual.
+      GoRoute(
         path: '/onboarding',
-        builder: (context, state) => const OnboardingPage(),
+        pageBuilder: (context, state) =>
+            modalPage(state: state, child: const OnboardingPage()),
       ),
       GoRoute(
         path: '/guarantor-onboarding',
-        builder: (context, state) => OnboardingPage(
-          isGuarantor: true,
-          solicitudId: int.tryParse(
-            state.uri.queryParameters['solicitudId'] ?? '',
-          ),
-          cooperativaId: int.tryParse(
-            state.uri.queryParameters['cooperativaId'] ?? '',
+        pageBuilder: (context, state) => modalPage(
+          state: state,
+          child: OnboardingPage(
+            isGuarantor: true,
+            solicitudId: int.tryParse(
+              state.uri.queryParameters['solicitudId'] ?? '',
+            ),
+            cooperativaId: int.tryParse(
+              state.uri.queryParameters['cooperativaId'] ?? '',
+            ),
           ),
         ),
       ),
       GoRoute(
         path: '/request-credit',
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final extra = state.extra is Map
               ? state.extra! as Map
               : const <String, dynamic>{};
@@ -201,48 +208,54 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             'MICROCREDITO' => CreditType.microcredito,
             _ => null,
           };
-          return RequestCreditPage(
-            initialAmount: (extra['amount'] as num?)?.toDouble(),
-            initialTermMonths: (extra['termMonths'] as num?)?.toInt(),
-            initialCreditType: category,
+          return modalPage(
+            state: state,
+            child: RequestCreditPage(
+              initialAmount: (extra['amount'] as num?)?.toDouble(),
+              initialTermMonths: (extra['termMonths'] as num?)?.toInt(),
+              initialCreditType: category,
+            ),
           );
         },
       ),
-      GoRoute(
-        path: '/credit-bureau',
-        builder: (context, state) => const CreditBureauPage(),
-      ),
+      // Pestañas de la barra inferior: fundido entre secciones hermanas.
       ShellRoute(
         builder: (context, state, child) => AppShell(child: child),
         routes: [
           GoRoute(
             path: '/dashboard',
             pageBuilder: (context, state) =>
-                _fadePage(state: state, child: const DashboardPage()),
+                fadeThroughPage(state: state, child: const DashboardPage()),
           ),
           GoRoute(
             path: '/requests',
-            builder: (context, state) {
+            pageBuilder: (context, state) {
               final extra = state.extra is Map
                   ? state.extra! as Map
                   : const <String, dynamic>{};
-              return RequestsPage(
-                initialCreditId: (extra['creditId'] as num?)?.toInt(),
-                initialInvestmentId: (extra['investmentId'] as num?)?.toInt(),
+              return fadeThroughPage(
+                state: state,
+                child: RequestsPage(
+                  initialCreditId: (extra['creditId'] as num?)?.toInt(),
+                  initialInvestmentId: (extra['investmentId'] as num?)?.toInt(),
+                ),
               );
             },
           ),
           GoRoute(
             path: '/cooperatives',
-            builder: (context, state) => const CooperativesPage(),
+            pageBuilder: (context, state) =>
+                fadeThroughPage(state: state, child: const CooperativesPage()),
           ),
           GoRoute(
             path: '/profile',
-            builder: (context, state) => const ProfilePage(),
+            pageBuilder: (context, state) =>
+                fadeThroughPage(state: state, child: const ProfilePage()),
           ),
           GoRoute(
             path: '/notifications',
-            builder: (context, state) => const NotificationsPage(),
+            pageBuilder: (context, state) =>
+                slidePage(state: state, child: const NotificationsPage()),
           ),
         ],
       ),

@@ -11,6 +11,8 @@ import '../../../credit/data/models/credit_enums.dart';
 import '../../../dolarito/models/dolarito_reaction.dart';
 import '../../../dolarito/services/dolarito_service.dart';
 import '../../../investment/data/models/investment_models.dart';
+import '../../../../shared/widgets/app_animated.dart';
+import '../../../../shared/widgets/app_skeleton.dart';
 
 const _navy = Color(0xFF142B4A);
 const _teal = Color(0xFF16B8A6);
@@ -208,39 +210,63 @@ class _DashboardApplicationsSectionState
               : 'Conoce cómo avanzan tus solicitudes',
         ),
         const SizedBox(height: 11),
-        if (investmentsSelected)
-          widget.investmentRequests.when(
-            data: (items) => items.isEmpty
-                ? _ApplicationEmptyState(
-                    message: 'Todavía no tienes inversiones solicitadas.',
-                    actionLabel: 'Explorar inversiones',
-                    onAction: widget.onRequestInvestment,
-                  )
-                : _InvestmentRequestCarousel(
-                    requests: items,
-                    onViewDetails: widget.onInvestmentDetails,
+        // Cambio suave entre pestañas y entre carga → datos → error.
+        AppFadeSwitcher(
+          child: investmentsSelected
+              ? KeyedSubtree(
+                  key: ValueKey(
+                    'inv-${_asyncStateKey(widget.investmentRequests)}',
                   ),
-            loading: () => const _ApplicationLoadingState(),
-            error: (_, _) =>
-                _ApplicationErrorState(onRetry: widget.onRetryInvestments),
-          )
-        else
-          widget.creditRequests.when(
-            data: (items) => items.isEmpty
-                ? _CreditEmptyState(onRequestCredit: widget.onRequestCredit)
-                : ActiveCreditCarousel(
-                    requests: items,
-                    profileComplete: widget.profileComplete,
-                    onRequestCredit: widget.onRequestCredit,
-                    onViewDetails: widget.onCreditDetails,
+                  child: widget.investmentRequests.when(
+                    data: (items) => items.isEmpty
+                        ? _ApplicationEmptyState(
+                            message:
+                                'Todavía no tienes inversiones solicitadas.',
+                            actionLabel: 'Explorar inversiones',
+                            onAction: widget.onRequestInvestment,
+                          )
+                        : _InvestmentRequestCarousel(
+                            requests: items,
+                            onViewDetails: widget.onInvestmentDetails,
+                          ),
+                    loading: () => const _ApplicationLoadingState(),
+                    error: (_, _) => _ApplicationErrorState(
+                      onRetry: widget.onRetryInvestments,
+                    ),
                   ),
-            loading: () => const _ApplicationLoadingState(),
-            error: (_, _) =>
-                _ApplicationErrorState(onRetry: widget.onRetryCredits),
-          ),
+                )
+              : KeyedSubtree(
+                  key: ValueKey(
+                    'credit-${_asyncStateKey(widget.creditRequests)}',
+                  ),
+                  child: widget.creditRequests.when(
+                    data: (items) => items.isEmpty
+                        ? _CreditEmptyState(
+                            onRequestCredit: widget.onRequestCredit,
+                          )
+                        : ActiveCreditCarousel(
+                            requests: items,
+                            profileComplete: widget.profileComplete,
+                            onRequestCredit: widget.onRequestCredit,
+                            onViewDetails: widget.onCreditDetails,
+                          ),
+                    loading: () => const _ApplicationLoadingState(),
+                    error: (_, _) =>
+                        _ApplicationErrorState(onRetry: widget.onRetryCredits),
+                  ),
+                ),
+        ),
       ],
     );
   }
+}
+
+/// Clave estable por estado para que [AppFadeSwitcher] solo anime cuando
+/// cambia de carga a datos o error (no en cada refresco con datos).
+String _asyncStateKey(AsyncValue<Object?> value) {
+  if (value.hasValue) return 'data';
+  if (value.hasError) return 'error';
+  return 'loading';
 }
 
 class _DashboardApplicationSelector extends StatelessWidget {
@@ -372,9 +398,23 @@ class _ApplicationLoadingState extends StatelessWidget {
   const _ApplicationLoadingState();
 
   @override
-  Widget build(BuildContext context) => const SizedBox(
-    height: 150,
-    child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+  Widget build(BuildContext context) => const AppShimmer(
+    child: Column(
+      children: [
+        AppSkeletonBox(height: 150, radius: 22),
+        SizedBox(height: 10),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AppSkeletonBox(width: 18, height: 6, radius: 99),
+            SizedBox(width: 6),
+            AppSkeletonBox(width: 6, height: 6, radius: 99),
+            SizedBox(width: 6),
+            AppSkeletonBox(width: 6, height: 6, radius: 99),
+          ],
+        ),
+      ],
+    ),
   );
 }
 
@@ -593,15 +633,22 @@ class _InvestmentSummaryCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(request.cooperativeName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: _navy, fontSize: 13,
-                            fontWeight: FontWeight.w800)),
-                    Text('${request.productName} · #${request.id}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: _muted, fontSize: 10)),
+                    Text(
+                      request.cooperativeName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: _navy,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Text(
+                      '${request.productName} · #${request.id}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: _muted, fontSize: 10),
+                    ),
                   ],
                 ),
               ),
@@ -611,33 +658,68 @@ class _InvestmentSummaryCard extends StatelessWidget {
           const SizedBox(height: 9),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            decoration: BoxDecoration(color: const Color(0xFFEAF7F5),
-                borderRadius: BorderRadius.circular(15)),
-            child: Row(children: [
-              Expanded(child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('MONTO INVERTIDO', style: TextStyle(
-                      color: Color(0xFF087E8B), fontSize: 9,
-                      fontWeight: FontWeight.w900)),
-                  Text(formatCurrency(request.amount), style: const TextStyle(
-                      color: _navy, fontSize: 19, fontWeight: FontWeight.w900)),
-                ],
-              )),
-              Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                const Text('GANANCIA ESTIMADA', style: TextStyle(
-                    color: _muted, fontSize: 8, fontWeight: FontWeight.w900)),
-                Text(request.estimatedInterest == null ? 'Por confirmar' :
-                    formatCurrency(request.estimatedInterest!),
-                    style: const TextStyle(color: Color(0xFF16845B),
-                        fontSize: 12, fontWeight: FontWeight.w900)),
-              ]),
-            ]),
+            decoration: BoxDecoration(
+              color: const Color(0xFFEAF7F5),
+              borderRadius: BorderRadius.circular(15),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'MONTO INVERTIDO',
+                        style: TextStyle(
+                          color: Color(0xFF087E8B),
+                          fontSize: 9,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      Text(
+                        formatCurrency(request.amount),
+                        style: const TextStyle(
+                          color: _navy,
+                          fontSize: 19,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    const Text(
+                      'GANANCIA ESTIMADA',
+                      style: TextStyle(
+                        color: _muted,
+                        fontSize: 8,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    Text(
+                      request.estimatedInterest == null
+                          ? 'Por confirmar'
+                          : formatCurrency(request.estimatedInterest!),
+                      style: const TextStyle(
+                        color: Color(0xFF16845B),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 6),
-          Text('${request.termMonths} meses · ${request.annualRate.toStringAsFixed(2)}% anual · ${request.interestPaymentOption ?? 'Intereses según oferta'}',
-              maxLines: 1, overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: _muted, fontSize: 9)),
+          Text(
+            '${request.termMonths} meses · ${request.annualRate.toStringAsFixed(2)}% anual · ${request.interestPaymentOption ?? 'Intereses según oferta'}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: _muted, fontSize: 9),
+          ),
           const SizedBox(height: 7),
           _InvestmentProgress(request: request),
           const SizedBox(height: 7),
@@ -670,14 +752,25 @@ class _CooperativeLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final uri = Uri.tryParse(logoUrl ?? '');
-    final valid = uri != null && (uri.scheme == 'https' || uri.scheme == 'http') && uri.host.isNotEmpty;
+    final valid =
+        uri != null &&
+        (uri.scheme == 'https' || uri.scheme == 'http') &&
+        uri.host.isNotEmpty;
     return Container(
-      width: size, height: size, clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(color: const Color(0xFFEAF0F5),
-          borderRadius: BorderRadius.circular(size * .3)),
+      width: size,
+      height: size,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: const Color(0xFFEAF0F5),
+        borderRadius: BorderRadius.circular(size * .3),
+      ),
       child: valid
-          ? Image.network(uri.toString(), fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => const Icon(Icons.account_balance_rounded, color: _navy))
+          ? Image.network(
+              uri.toString(),
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) =>
+                  const Icon(Icons.account_balance_rounded, color: _navy),
+            )
           : const Icon(Icons.account_balance_rounded, color: _navy),
     );
   }
@@ -699,43 +792,104 @@ class _InvestmentProgress extends StatelessWidget {
     };
     final message = switch (status) {
       'CONDITIONS_CONFIRMED' => 'Acércate a la cooperativa para continuar.',
-      'INFORMATION_REQUIRED' => 'Revisa los requisitos solicitados por la cooperativa.',
+      'INFORMATION_REQUIRED' =>
+        'Revisa los requisitos solicitados por la cooperativa.',
       'DECLINED' => 'La cooperativa no aceptó esta solicitud.',
       _ => 'La cooperativa está revisando y preparando los requisitos.',
     };
     final color = declined ? const Color(0xFFB42318) : _teal;
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Row(children: [
-        for (var index = 1; index <= 3; index++) ...[
-          Container(width: 20, height: 20, alignment: Alignment.center,
-            decoration: BoxDecoration(shape: BoxShape.circle,
-                color: declined && index == step ? color : index <= step ? color : const Color(0xFFD9E2EA)),
-            child: Icon(declined && index == step ? Icons.close_rounded :
-                index == 3 && status == 'CONDITIONS_CONFIRMED' ? Icons.account_balance_rounded :
-                index < step ? Icons.check_rounded : Icons.circle,
-                color: Colors.white, size: index < step || declined && index == step ? 13 : 8)),
-          if (index < 3) Expanded(child: Container(height: 2,
-              color: index < step ? color : const Color(0xFFD9E2EA))),
-        ],
-      ]),
-      const SizedBox(height: 3),
-      const Row(children: [
-        Expanded(child: Text('Solicitud', style: TextStyle(color: _muted, fontSize: 8))),
-        Expanded(child: Text('Requisitos', textAlign: TextAlign.center,
-            style: TextStyle(color: _muted, fontSize: 8))),
-        Expanded(child: Text('Cooperativa', textAlign: TextAlign.right,
-            style: TextStyle(color: _muted, fontSize: 8))),
-      ]),
-      const SizedBox(height: 4),
-      Row(children: [
-        Icon(status == 'CONDITIONS_CONFIRMED' ? Icons.place_rounded : Icons.info_outline_rounded,
-            size: 13, color: color),
-        const SizedBox(width: 4),
-        Expanded(child: Text(message, maxLines: 1, overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: declined ? color : _navy, fontSize: 9,
-                fontWeight: FontWeight.w700))),
-      ]),
-    ]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            for (var index = 1; index <= 3; index++) ...[
+              Container(
+                width: 20,
+                height: 20,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: declined && index == step
+                      ? color
+                      : index <= step
+                      ? color
+                      : const Color(0xFFD9E2EA),
+                ),
+                child: Icon(
+                  declined && index == step
+                      ? Icons.close_rounded
+                      : index == 3 && status == 'CONDITIONS_CONFIRMED'
+                      ? Icons.account_balance_rounded
+                      : index < step
+                      ? Icons.check_rounded
+                      : Icons.circle,
+                  color: Colors.white,
+                  size: index < step || declined && index == step ? 13 : 8,
+                ),
+              ),
+              if (index < 3)
+                Expanded(
+                  child: Container(
+                    height: 2,
+                    color: index < step ? color : const Color(0xFFD9E2EA),
+                  ),
+                ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 3),
+        const Row(
+          children: [
+            Expanded(
+              child: Text(
+                'Solicitud',
+                style: TextStyle(color: _muted, fontSize: 8),
+              ),
+            ),
+            Expanded(
+              child: Text(
+                'Requisitos',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: _muted, fontSize: 8),
+              ),
+            ),
+            Expanded(
+              child: Text(
+                'Cooperativa',
+                textAlign: TextAlign.right,
+                style: TextStyle(color: _muted, fontSize: 8),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Row(
+          children: [
+            Icon(
+              status == 'CONDITIONS_CONFIRMED'
+                  ? Icons.place_rounded
+                  : Icons.info_outline_rounded,
+              size: 13,
+              color: color,
+            ),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Text(
+                message,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: declined ? color : _navy,
+                  fontSize: 9,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
   }
 }
 
@@ -961,15 +1115,33 @@ class _CreditSummaryCard extends StatelessWidget {
               ),
               if (request.estado == CreditRequestStatus.aceptada) ...[
                 const SizedBox(height: 4),
-                const Row(mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                  Icon(Icons.account_balance_rounded, size: 13,
-                      color: Color(0xFF16845B)),
-                  SizedBox(width: 4),
-                  Text('Acércate a la cooperativa para retirar tu crédito',
-                      style: TextStyle(color: Color(0xFF16845B), fontSize: 9,
-                          fontWeight: FontWeight.w800)),
-                ]),
+                const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.account_balance_rounded,
+                      size: 13,
+                      color: Color(0xFF16845B),
+                    ),
+                    SizedBox(width: 4),
+                    // Flexible permite que el texto haga salto de línea en
+                    // pantallas angostas o con fuente grande en vez de
+                    // desbordar la fila.
+                    Flexible(
+                      child: Text(
+                        'Acércate a la cooperativa para retirar tu crédito',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Color(0xFF16845B),
+                          fontSize: 9,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ],
               const SizedBox(height: 2),
               const SizedBox(height: 5),
@@ -1007,7 +1179,11 @@ class _CreditSummaryCard extends StatelessWidget {
 }
 
 class _CreditStepper extends StatelessWidget {
-  const _CreditStepper({required this.step, required this.rejected, required this.accepted});
+  const _CreditStepper({
+    required this.step,
+    required this.rejected,
+    required this.accepted,
+  });
 
   final int step;
   final bool rejected;
@@ -1023,7 +1199,12 @@ class _CreditStepper extends StatelessWidget {
         child: Row(
           children: [
             for (var index = 1; index <= _labels.length; index++) ...[
-              _StepDot(index: index, step: step, rejected: rejected, accepted: accepted),
+              _StepDot(
+                index: index,
+                step: step,
+                rejected: rejected,
+                accepted: accepted,
+              ),
               if (index < _labels.length)
                 Expanded(
                   child: Container(

@@ -13,7 +13,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../shared/widgets/app_empty_state.dart';
 import '../../../shared/widgets/app_error_view.dart';
-import '../../../shared/widgets/app_loader.dart';
+import '../../../shared/widgets/app_animated.dart';
+import '../../../shared/widgets/app_skeleton.dart';
 import '../../credit/data/models/client_credit_request.dart';
 import '../../credit/data/models/credit_cooperative_status.dart';
 import '../../credit/data/models/credit_enums.dart';
@@ -174,8 +175,7 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
               ),
               Expanded(
                 child: investments.when(
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
+                  loading: () => const AppSkeletonList(),
                   error: (error, _) => ListView(
                     padding: const EdgeInsets.all(20),
                     children: [
@@ -237,10 +237,16 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
                                 if (index == 0)
                                   return const _InvestmentRequestsHeading();
                                 final request = items[index - 1];
-                                return _InvestmentRequestCard(
-                                  request: request,
-                                  onTap: () =>
-                                      _showInvestmentDetails(context, request),
+                                return AppFadeSlideIn(
+                                  key: ValueKey('investment-${request.id}'),
+                                  index: index - 1,
+                                  child: _InvestmentRequestCard(
+                                    request: request,
+                                    onTap: () => _showInvestmentDetails(
+                                      context,
+                                      request,
+                                    ),
+                                  ),
                                 );
                               },
                             ),
@@ -421,15 +427,19 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
                           );
                         }
                         final item = filteredItems[index - 1];
-                        return CreditRequestCard(
-                          request: item,
-                          onTap: () => _showDetails(context, ref, item),
+                        return AppFadeSlideIn(
+                          key: ValueKey('credit-${item.solicitudId}'),
+                          index: index - 1,
+                          child: CreditRequestCard(
+                            request: item,
+                            onTap: () => _showDetails(context, ref, item),
+                          ),
                         );
                       },
                     ),
             );
           },
-          loading: () => const AppLoader(label: 'Cargando solicitudes...'),
+          loading: () => const AppSkeletonList(),
           error: (error, _) => ListView(
             padding: const EdgeInsets.all(20),
             children: [
@@ -925,10 +935,7 @@ class _OfferCardState extends ConsumerState<_OfferCard> {
               children: [
                 Row(
                   children: [
-                    _CooperativeAvatar(
-                      logoUrl: cooperativeLogoUrl,
-                      size: 46,
-                    ),
+                    _CooperativeAvatar(logoUrl: cooperativeLogoUrl, size: 46),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
@@ -1011,18 +1018,18 @@ class _OfferCardState extends ConsumerState<_OfferCard> {
                   _GuaranteeReviewNotice(color: color, soft: soft),
                 if (offer.estado != CreditRequestStatus.aceptada)
                   TextButton.icon(
-                  onPressed: _toggleGuarantorHistory,
-                  icon: Icon(
-                    _showGuarantorHistory
-                        ? Icons.expand_less_rounded
-                        : Icons.history_rounded,
+                    onPressed: _toggleGuarantorHistory,
+                    icon: Icon(
+                      _showGuarantorHistory
+                          ? Icons.expand_less_rounded
+                          : Icons.history_rounded,
+                    ),
+                    label: Text(
+                      _showGuarantorHistory
+                          ? 'Ocultar historial del garante'
+                          : 'Ver historial del garante',
+                    ),
                   ),
-                  label: Text(
-                    _showGuarantorHistory
-                        ? 'Ocultar historial del garante'
-                        : 'Ver historial del garante',
-                  ),
-                ),
                 if (_showGuarantorHistory &&
                     offer.estado != CreditRequestStatus.aceptada)
                   FutureBuilder<List<Map<String, dynamic>>>(
@@ -1561,7 +1568,8 @@ class _AcceptedOfferNotice extends StatelessWidget {
             const SizedBox(height: 10),
             const DolaritoWidget(
               mood: DolaritoMood.proud,
-              message: '¡Lo lograste! Tu crédito ya fue aceptado por ambas partes.',
+              message:
+                  '¡Lo lograste! Tu crédito ya fue aceptado por ambas partes.',
               compact: true,
             ),
             const SizedBox(height: 12),
@@ -1689,7 +1697,8 @@ class _AcceptedOfferNotice extends StatelessWidget {
 class _AcceptedCreditConfetti extends StatefulWidget {
   const _AcceptedCreditConfetti();
   @override
-  State<_AcceptedCreditConfetti> createState() => _AcceptedCreditConfettiState();
+  State<_AcceptedCreditConfetti> createState() =>
+      _AcceptedCreditConfettiState();
 }
 
 class _AcceptedCreditConfettiState extends State<_AcceptedCreditConfetti>
@@ -1719,8 +1728,11 @@ class _AcceptedCreditConfettiPainter extends CustomPainter {
   const _AcceptedCreditConfettiPainter(this.progress);
   final double progress;
   static const _colors = [
-    Color(0xFF16B8A6), Color(0xFF3B82F6), Color(0xFFF4B740),
-    Color(0xFFEC6B87), Color(0xFF8B7CF6),
+    Color(0xFF16B8A6),
+    Color(0xFF3B82F6),
+    Color(0xFFF4B740),
+    Color(0xFFEC6B87),
+    Color(0xFF8B7CF6),
   ];
 
   @override
@@ -1728,7 +1740,8 @@ class _AcceptedCreditConfettiPainter extends CustomPainter {
     for (var index = 0; index < 40; index++) {
       final delay = (index % 8) * .045;
       final piece = ((progress - delay) / (1 - delay)).clamp(0.0, 1.0);
-      final x = ((index * 37) % 101) / 100 * size.width +
+      final x =
+          ((index * 37) % 101) / 100 * size.width +
           math.sin(piece * math.pi * 2 + index) * 10;
       final y = -7 + piece * (size.height + 14);
       final paint = Paint()
@@ -1762,7 +1775,8 @@ class _CooperativeAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final uri = Uri.tryParse(logoUrl ?? '');
-    final hasLogo = uri != null &&
+    final hasLogo =
+        uri != null &&
         (uri.scheme == 'https' || uri.scheme == 'http') &&
         uri.host.isNotEmpty;
     return Container(
@@ -1774,9 +1788,14 @@ class _CooperativeAvatar extends StatelessWidget {
         borderRadius: BorderRadius.circular(size * .3),
       ),
       child: hasLogo
-          ? Image.network(uri.toString(), fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => const Icon(Icons.account_balance_rounded,
-                  color: AppColors.primary))
+          ? Image.network(
+              uri.toString(),
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => const Icon(
+                Icons.account_balance_rounded,
+                color: AppColors.primary,
+              ),
+            )
           : const Icon(Icons.account_balance_rounded, color: AppColors.primary),
     );
   }
@@ -1865,8 +1884,11 @@ class _InvestmentRequestCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(22),
             border: Border.all(color: const Color(0xFFE3EBF0)),
             boxShadow: const [
-              BoxShadow(color: Color(0x10142B4A), blurRadius: 16,
-                  offset: Offset(0, 6)),
+              BoxShadow(
+                color: Color(0x10142B4A),
+                blurRadius: 16,
+                offset: Offset(0, 6),
+              ),
             ],
           ),
           child: Column(
@@ -1897,18 +1919,24 @@ class _InvestmentRequestCard extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(request.cooperativeName,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                      color: AppColors.primary,
-                                      fontWeight: FontWeight.w800)),
+                              Text(
+                                request.cooperativeName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
                               const SizedBox(height: 3),
-                              Text(request.productName,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                      fontWeight: FontWeight.w900)),
+                              Text(
+                                request.productName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -1924,7 +1952,9 @@ class _InvestmentRequestCard extends StatelessWidget {
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 12),
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
                       decoration: BoxDecoration(
                         color: const Color(0xFFEAF7F5),
                         borderRadius: BorderRadius.circular(16),
@@ -1935,22 +1965,31 @@ class _InvestmentRequestCard extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text('MONTO INVERTIDO',
-                                    style: TextStyle(
-                                        color: Color(0xFF087E8B),
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w900)),
+                                const Text(
+                                  'MONTO INVERTIDO',
+                                  style: TextStyle(
+                                    color: Color(0xFF087E8B),
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
                                 const SizedBox(height: 3),
-                                Text(formatCurrency(request.amount),
-                                    style: const TextStyle(
-                                        color: Color(0xFF142B4A),
-                                        fontSize: 22,
-                                        fontWeight: FontWeight.w900)),
+                                Text(
+                                  formatCurrency(request.amount),
+                                  style: const TextStyle(
+                                    color: Color(0xFF142B4A),
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
-                          const Icon(Icons.savings_rounded,
-                              color: Color(0xFF087E8B), size: 27),
+                          const Icon(
+                            Icons.savings_rounded,
+                            color: Color(0xFF087E8B),
+                            size: 27,
+                          ),
                         ],
                       ),
                     ),
@@ -1975,10 +2014,14 @@ class _InvestmentRequestCard extends StatelessWidget {
                               ? 'Por confirmar'
                               : formatCurrency(request.estimatedTotal!),
                         ),
-                        _Metric(label: 'PLAZO',
-                            value: '${request.termMonths} meses'),
-                        _Metric(label: 'TASA ANUAL',
-                            value: '${request.annualRate.toStringAsFixed(2)}%'),
+                        _Metric(
+                          label: 'PLAZO',
+                          value: '${request.termMonths} meses',
+                        ),
+                        _Metric(
+                          label: 'TASA ANUAL',
+                          value: '${request.annualRate.toStringAsFixed(2)}%',
+                        ),
                       ],
                     ),
                     const SizedBox(height: 9),
@@ -1993,8 +2036,11 @@ class _InvestmentRequestCard extends StatelessWidget {
                         padding: EdgeInsets.only(top: 9),
                         child: Text(
                           'La cooperativa respondió. Toca para ver agencia y requisitos.',
-                          style: TextStyle(color: AppColors.primary,
-                              fontSize: 12, fontWeight: FontWeight.w800),
+                          style: TextStyle(
+                            color: AppColors.primary,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
                   ],
