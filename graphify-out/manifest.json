@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/app/router/app_router.dart": {
-    "mtime": 1795029124.4820092,
-    "seen": 1795030301.602823,
-    "ast_hash": "2472144cdf5faa12f555764e3c691268",
+    "mtime": 1797544590.7851653,
+    "seen": 1797545517.803588,
+    "ast_hash": "190b135aa1b4bcf0b2c03e4d8ec0a421",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/app/shell/app_shell.dart": {
@@ -354,15 +354,15 @@
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/features/dashboard/presentation/dashboard_page.dart": {
-    "mtime": 1795028072.4231122,
-    "seen": 1795029009.848716,
-    "ast_hash": "9d61e1f0ce6caebac2e38521f1dd40ce",
+    "mtime": 1797544590.7861674,
+    "seen": 1797545517.8036735,
+    "ast_hash": "0c52e7226b746ef87f9e996ee4616440",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/features/dashboard/presentation/sections/dashboard_exploration_sections.dart": {
-    "mtime": 1795049499.1943505,
-    "seen": 1795107299.1329415,
-    "ast_hash": "17fee70e8fb558547a6e575279e54012",
+    "mtime": 1797544743.0813663,
+    "seen": 1797545517.8036752,
+    "ast_hash": "d565cf44c60b40b88ec340bf2c92b1f4",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/features/notifications/presentation/notifications_page.dart": {
@@ -414,9 +414,9 @@
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/features/requests/presentation/requests_page.dart": {
-    "mtime": 1795049381.0169585,
-    "seen": 1795107299.141712,
-    "ast_hash": "106c4f34a8dec27849f72c26692b61d1",
+    "mtime": 1797544590.7886784,
+    "seen": 1797545517.803715,
+    "ast_hash": "45afe17907907e43d81788effc520d49",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/features/welcome/data/models/cooperative_partner.dart": {
@@ -468,27 +468,27 @@
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/shared/widgets/app_badge.dart": {
-    "mtime": 1786486905.933423,
-    "seen": 1794858910.977473,
+    "mtime": 1797544542.4999962,
+    "seen": 1797545517.8037312,
     "ast_hash": "785dc30fe4c6090b2edd8fc2d378a786",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/shared/widgets/app_button.dart": {
-    "mtime": 1786486909.9565883,
-    "seen": 1794858910.9774745,
-    "ast_hash": "a93dfc1ee69dad31dc40b3cacd0385e9",
+    "mtime": 1797544590.789678,
+    "seen": 1797545517.8037326,
+    "ast_hash": "c27a4aadfb7a7bc39b0f39689db513de",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/shared/widgets/app_card.dart": {
-    "mtime": 1786486914.4067562,
-    "seen": 1794858910.977476,
+    "mtime": 1797544542.501005,
+    "seen": 1797545517.803734,
     "ast_hash": "5316ae3c3be8242c87d2464ee385076f",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/shared/widgets/app_empty_state.dart": {
-    "mtime": 1786233095.961361,
-    "seen": 1794858910.9774773,
-    "ast_hash": "f3c66302e45c95e17d95a20b2c45bdcf",
+    "mtime": 1797544590.790184,
+    "seen": 1797545517.8037353,
+    "ast_hash": "1b85cd2f47edc1c52c3e508a2edd6da6",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/shared/widgets/app_error_view.dart": {
@@ -498,15 +498,15 @@
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/shared/widgets/app_header.dart": {
-    "mtime": 1786233095.961361,
-    "seen": 1794858910.9774804,
+    "mtime": 1797544542.5015981,
+    "seen": 1797545517.8037386,
     "ast_hash": "9b63cad30ae317231085d15d7f6f53c0",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/shared/widgets/app_loader.dart": {
-    "mtime": 1786233095.961361,
-    "seen": 1794858910.9774818,
-    "ast_hash": "26e4844440f07b9eae07b0e8d7c9fa01",
+    "mtime": 1797544590.7911935,
+    "seen": 1797545517.8037398,
+    "ast_hash": "8c57cd4405aad5d6561d7f5723507dc7",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/shared/widgets/app_text_field.dart": {
@@ -582,21 +582,21 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/admin/cooperative/dto/request/CreateCooperativeRequest.java": {
-    "mtime": 1794873666.0730908,
-    "seen": 1794874992.3951058,
-    "ast_hash": "b638a3da1bac70f02dbce498e2f31f50",
+    "mtime": 1795394143.2691767,
+    "seen": 1797545517.80377,
+    "ast_hash": "8520b78e642dfe29585df1bba0ff3bee",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/admin/cooperative/dto/request/UpdateCooperativeRequest.java": {
-    "mtime": 1783516676.3519993,
-    "seen": 1794858910.9775832,
-    "ast_hash": "4d447df2ed9247f29bf13a8983968764",
+    "mtime": 1795394143.2701774,
+    "seen": 1797545517.8037715,
+    "ast_hash": "1ced79e688cf1669bf050a98d3eb179d",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/admin/cooperative/dto/response/CooperativeDetailResponse.java": {
-    "mtime": 1789361646.0659502,
-    "seen": 1794858910.9775853,
-    "ast_hash": "d07f9e8a7525478233b6c26fd25893cd",
+    "mtime": 1795394143.2716854,
+    "seen": 1797545517.803773,
+    "ast_hash": "b3e890ac9949988bbe9e738ea8dc5e26",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/admin/cooperative/dto/response/CooperativeListItemResponse.java": {
@@ -618,15 +618,15 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/admin/cooperative/mapper/CooperativeAdminMapper.java": {
-    "mtime": 1789361648.3122468,
-    "seen": 1794858910.977596,
-    "ast_hash": "531c767bd469a2d20af1a3befa329f77",
+    "mtime": 1795394143.2736971,
+    "seen": 1797545517.8037791,
+    "ast_hash": "40a31f68744502fe14cb77eb0521c1f8",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/admin/cooperative/service/CooperativeAdminService.java": {
-    "mtime": 1794873321.3804035,
-    "seen": 1794874992.3993006,
-    "ast_hash": "510d264a4d69df757188d5d74f0ee432",
+    "mtime": 1795394702.3569314,
+    "seen": 1797545517.8037803,
+    "ast_hash": "585cf3330933c118c31539fefe1c1dbd",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/admin/cooperative/specification/CooperativeSpecification.java": {
@@ -714,9 +714,9 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/admin/users/dto/request/CreateUserRequest.java": {
-    "mtime": 1794873023.7671492,
-    "seen": 1794874992.4052548,
-    "ast_hash": "1936e35c29c237a46586645f54ee20b2",
+    "mtime": 1795394464.2093027,
+    "seen": 1797545517.8038042,
+    "ast_hash": "79c631000f4b242f82ad5e1c1387ce54",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/admin/users/dto/request/UpdateUserRequest.java": {
@@ -732,9 +732,9 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/admin/users/dto/response/UserDetailResponse.java": {
-    "mtime": 1783096227.4391766,
-    "seen": 1794858910.9776454,
-    "ast_hash": "4073830882173de32f7d3614a73d664b",
+    "mtime": 1795394204.1642425,
+    "seen": 1797545517.8038085,
+    "ast_hash": "023650fdb5ab900bca694975a4b84c16",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/admin/users/dto/response/UserListItemResponse.java": {
@@ -774,9 +774,9 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/admin/users/mapper/UserAdminMapper.java": {
-    "mtime": 1783098034.713232,
-    "seen": 1794858910.9776618,
-    "ast_hash": "8c92baed35dae7992fac4093a0e35a06",
+    "mtime": 1795394216.5389254,
+    "seen": 1797545517.80382,
+    "ast_hash": "9e772a47d57901389731e66ad5c389cd",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/admin/users/service/UserAdminService.java": {
@@ -870,9 +870,9 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/auth/dto/LoginResponse.java": {
-    "mtime": 1783068120.2726698,
-    "seen": 1794858910.9777029,
-    "ast_hash": "bb9feaa6b68e9b3e082b9ec579248099",
+    "mtime": 1795394464.210313,
+    "seen": 1797545517.80385,
+    "ast_hash": "1f25499a691da7a38f2c04310fa4e167",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/auth/dto/OtpRegistrationStartResponse.java": {
@@ -948,9 +948,9 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/auth/entity/User.java": {
-    "mtime": 1794873023.7661448,
-    "seen": 1794874992.4221501,
-    "ast_hash": "6e86567726d9dbb15cba52bdc251d971",
+    "mtime": 1795394844.3384483,
+    "seen": 1797545517.8038797,
+    "ast_hash": "6b3050e8f98abd3d45cd6ffbd8acddd7",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/auth/entity/UserPreRegistration.java": {
@@ -1044,9 +1044,9 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/auth/service/AuthService.java": {
-    "mtime": 1795029985.796167,
-    "seen": 1795030301.6724236,
-    "ast_hash": "ab4180495f369041467a51be651026c5",
+    "mtime": 1795394847.860093,
+    "seen": 1797545517.8039067,
+    "ast_hash": "7cb165d33eb64544bb48dfc40279ae3f",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/auth/service/CustomUserDetailsService.java": {
@@ -1098,15 +1098,15 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/cooperative/domain/service/CooperativeService.java": {
-    "mtime": 1795047559.9592514,
-    "seen": 1795047707.038079,
-    "ast_hash": "4ad97035ca6e05fc2333a56739744969",
+    "mtime": 1795394665.33603,
+    "seen": 1797545517.803956,
+    "ast_hash": "7b2d1f21535d27aac3496cca2b845e39",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/cooperative/dto/CooperativeDto.java": {
-    "mtime": 1782016087.2120376,
-    "seen": 1794858910.977796,
-    "ast_hash": "2fb71ac27a558e7ae1e1aad1b275aaf1",
+    "mtime": 1795394372.0633478,
+    "seen": 1797545517.8039668,
+    "ast_hash": "9732fda5bd302913361b0e454cd8a2ca",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/cooperative/dto/CooperativeRateDto.java": {
@@ -1146,14 +1146,14 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/domain/model/CreditGuarantorSubmission.java": {
-    "mtime": 1794794044.7551835,
-    "seen": 1794858910.9778101,
-    "ast_hash": "6d8c9cb13edfb61b5da60d34ae013205",
+    "mtime": 1797365880.7724767,
+    "seen": 1797545517.8040156,
+    "ast_hash": "3976fe752a0c6a0ef5ff36deadff9289",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/domain/model/CreditProcessEvent.java": {
-    "mtime": 1794794622.765482,
-    "seen": 1794858910.9778125,
+    "mtime": 1797365880.7735567,
+    "seen": 1797545517.8040168,
     "ast_hash": "4f149d2e70bd6706ed1de74a6bb3c503",
     "semantic_hash": ""
   },
@@ -1170,8 +1170,8 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/domain/model/SolicitudCooperativa.java": {
-    "mtime": 1794725694.2754698,
-    "seen": 1794858910.9778187,
+    "mtime": 1797365880.774084,
+    "seen": 1797545517.8040218,
     "ast_hash": "9b7650eb6fe66647c1acfbaedb9af0c2",
     "semantic_hash": ""
   },
@@ -1218,8 +1218,8 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/domain/service/ClientCreditAcceptanceService.java": {
-    "mtime": 1790234749.0539207,
-    "seen": 1794858910.977836,
+    "mtime": 1797365880.7746358,
+    "seen": 1797545517.8040335,
     "ast_hash": "cf45dbe67c0876496a67ba04a427c418",
     "semantic_hash": ""
   },
@@ -1236,15 +1236,15 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/domain/service/CooperativeCreditDecisionService.java": {
-    "mtime": 1794874278.24257,
-    "seen": 1794874992.4383109,
-    "ast_hash": "1d1d81f559c72ea43fa7a2ccd3fd8495",
+    "mtime": 1797365880.7751644,
+    "seen": 1797545517.804038,
+    "ast_hash": "84831489ebce0a8f0e4d296045afb07e",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/domain/service/CooperativeCreditQueryService.java": {
-    "mtime": 1792509329.2771628,
-    "seen": 1794858910.977847,
-    "ast_hash": "5b54a1c60bb3244cd16a08ad03121e6e",
+    "mtime": 1797365880.7757044,
+    "seen": 1797545517.8040395,
+    "ast_hash": "d837d5400a951838d9c94273bb4b77bc",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/domain/service/CreditDistributionService.java": {
@@ -1260,8 +1260,8 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/domain/service/CreditService.java": {
-    "mtime": 1794874278.2435703,
-    "seen": 1794874992.4392698,
+    "mtime": 1797365880.776237,
+    "seen": 1797545517.8040438,
     "ast_hash": "5e68c6ccb3505464afe9e0aa0c404d42",
     "semantic_hash": ""
   },
@@ -1296,8 +1296,8 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/dto/CooperativeCreditRequestItemDto.java": {
-    "mtime": 1792508943.573956,
-    "seen": 1794858910.9778748,
+    "mtime": 1797365880.7767735,
+    "seen": 1797545517.8040528,
     "ast_hash": "36a3e6f0e2c22f1c1fa2fa2a05e301c7",
     "semantic_hash": ""
   },
@@ -1398,9 +1398,9 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/infrastructure/repository/CreditGuarantorSubmissionRepository.java": {
-    "mtime": 1794794044.7592027,
-    "seen": 1794858910.9779131,
-    "ast_hash": "42fad5e4c831f0486c205c2ef838c513",
+    "mtime": 1797365880.7767735,
+    "seen": 1797545517.8040774,
+    "ast_hash": "d04950f840ccfba42c1c58b95a6ac98c",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/infrastructure/repository/CreditProcessEventRepository.java": {
@@ -1428,15 +1428,15 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/infrastructure/repository/SolicitudCooperativaRepository.java": {
-    "mtime": 1794762623.058356,
-    "seen": 1794858910.9779236,
+    "mtime": 1797365880.7777789,
+    "seen": 1797545517.8040845,
     "ast_hash": "80345d53d12e2dda64dd0f75be74b0d7",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/infrastructure/web/CreditController.java": {
-    "mtime": 1794893219.933102,
-    "seen": 1794894132.293819,
-    "ast_hash": "bbc07d5851863eb9a5e2bb93dc37048e",
+    "mtime": 1797365880.7777789,
+    "seen": 1797545517.804086,
+    "ast_hash": "a819b2edc44e1d6aa1b23515196a8a71",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/credit/infrastructure/web/InternalCreditController.java": {
@@ -1602,9 +1602,9 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/onboarding/controller/OnboardingCooperativaController.java": {
-    "mtime": 1793219825.1858506,
-    "seen": 1794858910.9779968,
-    "ast_hash": "d061f54419dbbfce5d893372b92cd3c7",
+    "mtime": 1795394342.001879,
+    "seen": 1797545517.804128,
+    "ast_hash": "e28ae3f7dab9fd6fe7f46b9cee359036",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/onboarding/domain/entity/ActividadEconomica.java": {
@@ -1974,9 +1974,9 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/test/java/com/markup/dinerop/credit/domain/service/CooperativeCreditDecisionServiceTest.java": {
-    "mtime": 1794725712.9961703,
-    "seen": 1794858910.9781492,
-    "ast_hash": "bd46acab9f1ffbdcdcddecfee37433d0",
+    "mtime": 1797365880.7787786,
+    "seen": 1797545517.8042486,
+    "ast_hash": "9e32f6f079c8072416c78eb3c0b7e4e6",
     "semantic_hash": ""
   },
   "dinerop-backend/src/test/java/com/markup/dinerop/credit/domain/service/CreditGuarantorWorkflowServiceTest.java": {
@@ -1986,8 +1986,8 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/test/java/com/markup/dinerop/security/SecurityActivityTest.java": {
-    "mtime": 1794727350.1416728,
-    "seen": 1794858910.9781535,
+    "mtime": 1797365880.7787786,
+    "seen": 1797545517.8042533,
     "ast_hash": "9dc80fb803a37878e7b0466edd1eb62b",
     "semantic_hash": ""
   },
@@ -1998,8 +1998,8 @@
     "semantic_hash": ""
   },
   "dinerup-app/package.json": {
-    "mtime": 1782016105.170074,
-    "seen": 1794858910.9781585,
+    "mtime": 1797365880.7802835,
+    "seen": 1797545517.8042564,
     "ast_hash": "0323ec4f7c541514a14e7d13ddad0124",
     "semantic_hash": ""
   },
@@ -2028,9 +2028,9 @@
     "semantic_hash": ""
   },
   "dinerup-app/src/api/auth/authStorage.ts": {
-    "mtime": 1794427511.5296507,
-    "seen": 1794858910.9781709,
-    "ast_hash": "0adcaa4fd48a6ad4042851c7caad66bf",
+    "mtime": 1795394498.4909441,
+    "seen": 1797545517.8042636,
+    "ast_hash": "3082b0f6c2372d3be4cbe7a331092d06",
     "semantic_hash": ""
   },
   "dinerup-app/src/api/config.ts": {
@@ -2040,8 +2040,8 @@
     "semantic_hash": ""
   },
   "dinerup-app/src/api/cooperatives.api.ts": {
-    "mtime": 1782016105.1746905,
-    "seen": 1794858910.9781764,
+    "mtime": 1797365880.7808645,
+    "seen": 1797545517.8042686,
     "ast_hash": "3000364f3ed8fe263a81320a2f4af1b1",
     "semantic_hash": ""
   },
@@ -2100,15 +2100,15 @@
     "semantic_hash": ""
   },
   "dinerup-app/src/components/credit/CreditCard.tsx": {
-    "mtime": 1794729303.4193487,
-    "seen": 1794858910.978215,
+    "mtime": 1797365880.7808645,
+    "seen": 1797545517.8042915,
     "ast_hash": "cd0eeb8d3b82b3e874ebbda422a4ff51",
     "semantic_hash": ""
   },
   "dinerup-app/src/components/credit/CreditDetailsModal.tsx": {
-    "mtime": 1794795654.2486637,
-    "seen": 1794858910.9782174,
-    "ast_hash": "ea0b85e035e60e5edf2142574d5a04aa",
+    "mtime": 1797365880.782378,
+    "seen": 1797545517.804293,
+    "ast_hash": "63960ea3835bb10446a9507736218c80",
     "semantic_hash": ""
   },
   "dinerup-app/src/components/credit/NewCreditModal.tsx": {
@@ -2232,9 +2232,9 @@
     "semantic_hash": ""
   },
   "dinerup-app/src/hooks/useCooperativeLiveUpdates.ts": {
-    "mtime": 1794693581.413038,
-    "seen": 1794858910.9782648,
-    "ast_hash": "2144cbdc2809f053c080d06c401ef3d6",
+    "mtime": 1797365880.782378,
+    "seen": 1797545517.8043284,
+    "ast_hash": "7e28e39e32ac441ec1312374e792075b",
     "semantic_hash": ""
   },
   "dinerup-app/src/main.tsx": {
@@ -2256,9 +2256,9 @@
     "semantic_hash": ""
   },
   "dinerup-app/src/pages/DashboardCooperative.tsx": {
-    "mtime": 1795045322.1923623,
-    "seen": 1795046226.9166005,
-    "ast_hash": "4debe4600297bdee99f1cb2547d386ff",
+    "mtime": 1797365880.7833827,
+    "seen": 1797545517.804336,
+    "ast_hash": "b0e5311ce243dc7a0b615cc9138c03f2",
     "semantic_hash": ""
   },
   "dinerup-app/src/pages/Login.tsx": {
@@ -2322,14 +2322,14 @@
     "semantic_hash": ""
   },
   "dinerup-app/src/types/cooperative.ts": {
-    "mtime": 1782016105.1937048,
-    "seen": 1794858910.9783056,
-    "ast_hash": "4b3009816c6faa41d0d9e25153f66c21",
+    "mtime": 1795394702.360449,
+    "seen": 1797545517.8043563,
+    "ast_hash": "1d6a5df84621d782b11d01da70895eac",
     "semantic_hash": ""
   },
   "dinerup-app/src/types/credit.ts": {
-    "mtime": 1794795453.3610184,
-    "seen": 1794858910.9783075,
+    "mtime": 1797365880.7843862,
+    "seen": 1797545517.804358,
     "ast_hash": "9650ff844dc17251394a61d08af421a6",
     "semantic_hash": ""
   },
@@ -2340,8 +2340,8 @@
     "semantic_hash": ""
   },
   "dinerup-app/src/types/creditEstado.ts": {
-    "mtime": 1782016105.19424,
-    "seen": 1794858910.978312,
+    "mtime": 1797365880.7843862,
+    "seen": 1797545517.8043606,
     "ast_hash": "4e482c8cc1fff5279b3ad61549c3c2de",
     "semantic_hash": ""
   },
@@ -2622,9 +2622,9 @@
     "semantic_hash": ""
   },
   "markup-admin/src/modules/cooperatives/types/cooperative.ts": {
-    "mtime": 1794950908.4929845,
-    "seen": 1794951029.2392042,
-    "ast_hash": "f38642b92af74cd78bbe931105c71612",
+    "mtime": 1795394306.5476062,
+    "seen": 1797545517.8044317,
+    "ast_hash": "1af173d00b2a3f686674861bdaea3e04",
     "semantic_hash": ""
   },
   "markup-admin/src/modules/dashboard/api/dashboard.api.ts": {
@@ -2688,9 +2688,9 @@
     "semantic_hash": ""
   },
   "markup-admin/src/modules/users/components/InviteUserForm.tsx": {
-    "mtime": 1794874384.0056176,
-    "seen": 1794874992.527048,
-    "ast_hash": "da6f44acbc08328c33baa891a91385fd",
+    "mtime": 1795394329.795942,
+    "seen": 1797545517.8044488,
+    "ast_hash": "1b546a8b58ca9f66cacd0cc17174e52a",
     "semantic_hash": ""
   },
   "markup-admin/src/modules/users/components/InviteUserModal.tsx": {
@@ -2742,9 +2742,9 @@
     "semantic_hash": ""
   },
   "markup-admin/src/modules/users/types/user.ts": {
-    "mtime": 1794873282.916961,
-    "seen": 1794874992.5290356,
-    "ast_hash": "73edcee9c1d298455eb912e07bd5ca0b",
+    "mtime": 1795394306.5511215,
+    "seen": 1797545517.8044615,
+    "ast_hash": "8fa9d31f0d6e511cd81be4c9c996bb49",
     "semantic_hash": ""
   },
   "markup-admin/src/routes/ProtectedRoute.tsx": {
@@ -3930,9 +3930,9 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/auth/service/InvitationService.java": {
-    "mtime": 1794874165.251618,
-    "seen": 1794874992.428553,
-    "ast_hash": "f0dd75923cfcdc11bad5faa987afc53b",
+    "mtime": 1795394204.1632369,
+    "seen": 1797545517.8039114,
+    "ast_hash": "e9d95f6f0cfb251873d5f341bba901ad",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/cooperative/domain/entity/FinancialProduct.java": {
@@ -4014,9 +4014,9 @@
     "semantic_hash": ""
   },
   "markup-admin/src/modules/cooperatives/components/CooperativeWizard.tsx": {
-    "mtime": 1795044625.5531797,
-    "seen": 1795046226.9327345,
-    "ast_hash": "622856664f802d20ad7c9f40a27736aa",
+    "mtime": 1795394802.7893834,
+    "seen": 1797545517.8044229,
+    "ast_hash": "97976250af5242c7253c17be91e30d2d",
     "semantic_hash": ""
   },
   "markup-admin/src/modules/products/api/products.api.ts": {
@@ -4248,9 +4248,9 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/cooperative/infrastructure/web/CooperativeInvestmentController.java": {
-    "mtime": 1795045084.365462,
-    "seen": 1795046226.8367112,
-    "ast_hash": "202cba2d6c8c0ca0a4915450830c3503",
+    "mtime": 1795394341.9998722,
+    "seen": 1797545517.8040047,
+    "ast_hash": "a0ab28def865c8e362c11e5a15ed2d7b",
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/cooperative/infrastructure/web/InvestmentController.java": {
@@ -4434,9 +4434,9 @@
     "semantic_hash": ""
   },
   "dinerop-backend/src/main/java/com/markup/dinerop/cooperative/infrastructure/web/CooperativeCreditProductController.java": {
-    "mtime": 1795045204.3692248,
-    "seen": 1795046226.8367062,
-    "ast_hash": "ed70838de9f6f8cac47eb3a543c9bcfd",
+    "mtime": 1795394341.9983654,
+    "seen": 1797545517.8040032,
+    "ast_hash": "c300becf4506f839cdaed50a80d05466",
     "semantic_hash": ""
   },
   "dinerop-backend/src/test/java/com/markup/dinerop/cooperative/domain/service/InvestmentServiceCalculationTest.java": {
@@ -4449,6 +4449,1698 @@
     "mtime": 1795045288.166608,
     "seen": 1795046226.9091146,
     "ast_hash": "21fedacfce5c43f49f5ae0c26eb764b9",
+    "semantic_hash": ""
+  },
+  ".claude/settings.json": {
+    "mtime": 1797543830.0265286,
+    "seen": 1797545517.803335,
+    "ast_hash": "59fcfd5ab74ea6e217bbe922b61c06ef",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/assets/fan/fan.js": {
+    "mtime": 1797543756.4350011,
+    "seen": 1797545517.8033428,
+    "ast_hash": "36a9cf84ad524a68089d10062c6c4a2e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/assets/paper/paper.js": {
+    "mtime": 1797543756.432964,
+    "seen": 1797545517.8033462,
+    "ast_hash": "6c6031013582ea081a85dbe6fc7b0f13",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/library/directions.json": {
+    "mtime": 1797543756.2546616,
+    "seen": 1797545517.8033483,
+    "ast_hash": "e3f84f7c61429c7a73ef6f6039faf924",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/library/styles.json": {
+    "mtime": 1797543756.2556677,
+    "seen": 1797545517.8033502,
+    "ast_hash": "4e9467e3081cf78351c4f2148ed8983d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/aperture.mjs": {
+    "mtime": 1797543756.4164605,
+    "seen": 1797545517.8033524,
+    "ast_hash": "7855045beee7ca7a18b8e156be5c9448",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/button.mjs": {
+    "mtime": 1797543756.4245877,
+    "seen": 1797545517.8033543,
+    "ast_hash": "2d20eb8013a16bb7ee58a608a5ee9d1a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/cast.mjs": {
+    "mtime": 1797543756.4210434,
+    "seen": 1797545517.803356,
+    "ast_hash": "ab86cc73a5c88e0be2938a796e5c4bb4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/direct.mjs": {
+    "mtime": 1797543756.257668,
+    "seen": 1797545517.8033574,
+    "ast_hash": "c319b2868f954b4a673cace6df68550e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/gradient.mjs": {
+    "mtime": 1797543756.4189844,
+    "seen": 1797545517.8033593,
+    "ast_hash": "e634dfab31063ac2dcb85de58586b6a5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/ink.mjs": {
+    "mtime": 1797543756.4164605,
+    "seen": 1797545517.8033607,
+    "ast_hash": "8b40472fa9ea08da4008002e76c150c7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/layout.mjs": {
+    "mtime": 1797543756.4189844,
+    "seen": 1797545517.8033628,
+    "ast_hash": "2d3827dcd7384319aa42ac4025a7b16c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/aperture-mask.mjs": {
+    "mtime": 1797543756.2992692,
+    "seen": 1797545517.8033645,
+    "ast_hash": "dc19ccf670aad39414a392773747df71",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/aperture-plate.mjs": {
+    "mtime": 1797543756.301275,
+    "seen": 1797545517.803366,
+    "ast_hash": "30766b4020133d481539c1f2477f640e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/aperture-studio.mjs": {
+    "mtime": 1797543756.302276,
+    "seen": 1797545517.8033676,
+    "ast_hash": "664764b2d35a9800eb9184d12b717ec7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/browser.mjs": {
+    "mtime": 1797543756.3963282,
+    "seen": 1797545517.8033693,
+    "ast_hash": "0f8b1f8de3e8b06e3311132e16394581",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/button-actions.mjs": {
+    "mtime": 1797543756.4099472,
+    "seen": 1797545517.8033707,
+    "ast_hash": "7c39a975087f325ec974f39dab4f85fd",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/button-board.mjs": {
+    "mtime": 1797543756.4084387,
+    "seen": 1797545517.8033726,
+    "ast_hash": "6a4c93a8748b2522b037c1a41fd73ba5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/button-fit.mjs": {
+    "mtime": 1797543756.3559713,
+    "seen": 1797545517.8033745,
+    "ast_hash": "e15b71e464759189431798c57e00f47a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/button-ink.mjs": {
+    "mtime": 1797543756.3596778,
+    "seen": 1797545517.803376,
+    "ast_hash": "85da7628c15a0e4fa3620d7242aa2cf5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/button-layout.mjs": {
+    "mtime": 1797543756.3464513,
+    "seen": 1797545517.8033774,
+    "ast_hash": "274c44daf39dcd4ba38975e54c48ac8f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/button-shapes.mjs": {
+    "mtime": 1797543756.350972,
+    "seen": 1797545517.8033786,
+    "ast_hash": "8da01f57e14a10474ac2cc1b4309d8e0",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/button-source.mjs": {
+    "mtime": 1797543756.34371,
+    "seen": 1797545517.8033803,
+    "ast_hash": "f54bd7a9910db779fccda130090bca09",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/carry-route.mjs": {
+    "mtime": 1797543756.3882036,
+    "seen": 1797545517.803382,
+    "ast_hash": "b95fda2504f633905f170853294d83cc",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/carry-sample.mjs": {
+    "mtime": 1797543756.3897114,
+    "seen": 1797545517.8033836,
+    "ast_hash": "6108c640a791fd8afdb8f5a2e3fb8699",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/carry.mjs": {
+    "mtime": 1797543756.3876977,
+    "seen": 1797545517.803385,
+    "ast_hash": "be977b311e74490a02510ba2a8d8c742",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/cast-board.mjs": {
+    "mtime": 1797543756.3198931,
+    "seen": 1797545517.803387,
+    "ast_hash": "c15f4fd8b70c001a58ed410430511d43",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/cast-light.mjs": {
+    "mtime": 1797543756.3163714,
+    "seen": 1797545517.8033884,
+    "ast_hash": "690e7d2d59a2deda9491ad74ed8a26f3",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/cast-motion.mjs": {
+    "mtime": 1797543756.316877,
+    "seen": 1797545517.8033903,
+    "ast_hash": "883e94f5a22d37b00d93627d5a539de9",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/cast-shape.mjs": {
+    "mtime": 1797543756.315373,
+    "seen": 1797545517.803392,
+    "ast_hash": "3eb8fa8b42ce53f9eb26d9de0a600d56",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/cast-source.mjs": {
+    "mtime": 1797543756.3188908,
+    "seen": 1797545517.8033934,
+    "ast_hash": "ce3f904f9b860c548f15672af7aa533a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/deadline.mjs": {
+    "mtime": 1797543756.3963282,
+    "seen": 1797545517.803395,
+    "ast_hash": "1780634cdf29ab4ca73de8e4373139e6",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/files.mjs": {
+    "mtime": 1797543756.3978348,
+    "seen": 1797545517.8033967,
+    "ast_hash": "92db376cb299dc00ea855bc853a7eaee",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/frame-desk.mjs": {
+    "mtime": 1797543756.3791738,
+    "seen": 1797545517.803398,
+    "ast_hash": "d60252bde773112e0570caa048b8dbb5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/frame-engine.mjs": {
+    "mtime": 1797543756.377062,
+    "seen": 1797545517.8033996,
+    "ast_hash": "89ba3fb3d094261374f828080968702e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/frame-sites.mjs": {
+    "mtime": 1797543756.3781033,
+    "seen": 1797545517.8034017,
+    "ast_hash": "620eeede4cce06a8257e83caf5db9605",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/gradient-board.mjs": {
+    "mtime": 1797543756.311804,
+    "seen": 1797545517.803403,
+    "ast_hash": "bfa056a75b49a3c1abfe3cc59b4758f9",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/gradient-engine.mjs": {
+    "mtime": 1797543756.3108046,
+    "seen": 1797545517.8034046,
+    "ast_hash": "c75f560a8840b3cea76aac1d5c8b3f7f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/help.mjs": {
+    "mtime": 1797543756.3998418,
+    "seen": 1797545517.803406,
+    "ast_hash": "b6777233b78aafca7efe813895ad4deb",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/ink-board.mjs": {
+    "mtime": 1797543756.2982607,
+    "seen": 1797545517.8034077,
+    "ast_hash": "7633f6d5ec5c8721c3535314a3ac7d51",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/ink-screen.mjs": {
+    "mtime": 1797543756.294563,
+    "seen": 1797545517.8034089,
+    "ast_hash": "71738e815cb3587cd239e9fc83f4ff77",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/ink-source.mjs": {
+    "mtime": 1797543756.2960691,
+    "seen": 1797545517.8034103,
+    "ast_hash": "87ff4f8b405a969421540a06f4202ec5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/layout-board.mjs": {
+    "mtime": 1797543756.3143725,
+    "seen": 1797545517.8034117,
+    "ast_hash": "2ec52a0ed28263041feff36690aae165",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/layout-engine.mjs": {
+    "mtime": 1797543756.3133657,
+    "seen": 1797545517.803413,
+    "ast_hash": "75710ed85dd2e4a3e5c8c5a5d92f22c4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/lettering-files.mjs": {
+    "mtime": 1797543756.3636773,
+    "seen": 1797545517.8034146,
+    "ast_hash": "8f53e22cfa496a1c3646beec20d41516",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/lettering-ink.mjs": {
+    "mtime": 1797543756.3652537,
+    "seen": 1797545517.803416,
+    "ast_hash": "58b66aa90751cb7ad743f5a3423791b8",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/lettering-lines.mjs": {
+    "mtime": 1797543756.3684132,
+    "seen": 1797545517.8034177,
+    "ast_hash": "29fc00613736db17adfcc488456401bb",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/lettering-stack.mjs": {
+    "mtime": 1797543756.3668382,
+    "seen": 1797545517.8034189,
+    "ast_hash": "5a7fd83ee669527e06bd9afab4522217",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/lettering.mjs": {
+    "mtime": 1797543756.3616843,
+    "seen": 1797545517.8034203,
+    "ast_hash": "3fe46c366bb02613033f51f65c763aac",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/light-arrival.mjs": {
+    "mtime": 1797543756.3098035,
+    "seen": 1797545517.8034222,
+    "ast_hash": "c6e31a67add31c85d45a412c3024c1d9",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/light-css.mjs": {
+    "mtime": 1797543756.3077915,
+    "seen": 1797545517.803424,
+    "ast_hash": "f288367a4261b1fcdc87e6ec84c4b2b9",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/light-layout.mjs": {
+    "mtime": 1797543756.3087971,
+    "seen": 1797545517.8034256,
+    "ast_hash": "65dad450f77afaac308a6cdd30a59957",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/light-motion.mjs": {
+    "mtime": 1797543756.3067842,
+    "seen": 1797545517.803427,
+    "ast_hash": "6e213da858f2343befc0aca61bfade84",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/light-optics.mjs": {
+    "mtime": 1797543756.3052757,
+    "seen": 1797545517.8034284,
+    "ast_hash": "d3eb161241bce25dc61765264b5a860a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/light-source.mjs": {
+    "mtime": 1797543756.304275,
+    "seen": 1797545517.8034298,
+    "ast_hash": "2d0122366b616bfedce151cb4df0e656",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/look-assets.mjs": {
+    "mtime": 1797543756.4003477,
+    "seen": 1797545517.8034315,
+    "ast_hash": "0b39c0e8946bf616a9d7005ae5af2eb5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/look-motion.mjs": {
+    "mtime": 1797543756.4023542,
+    "seen": 1797545517.8034327,
+    "ast_hash": "2444df67a06ab29fa18c374b705dbf24",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/look-page.mjs": {
+    "mtime": 1797543756.403353,
+    "seen": 1797545517.8034348,
+    "ast_hash": "4a173aa36a9a1c7c0269179f9ba2cda5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/look-reflow.mjs": {
+    "mtime": 1797543756.4043546,
+    "seen": 1797545517.8034363,
+    "ast_hash": "7d1b862e4c5f7f868962192774017b78",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/look-report.mjs": {
+    "mtime": 1797543756.4119575,
+    "seen": 1797545517.8034377,
+    "ast_hash": "85352ed07f5e08fd9e0ae1a94ee09181",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/look-task.mjs": {
+    "mtime": 1797543756.4059234,
+    "seen": 1797545517.8034394,
+    "ast_hash": "6cb14eee8447ea6e5477fa2661916ca9",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-flight.mjs": {
+    "mtime": 1797543756.2717607,
+    "seen": 1797545517.8034406,
+    "ast_hash": "8182ef07fbbeed9a6710062c12308808",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-fold.mjs": {
+    "mtime": 1797543756.277534,
+    "seen": 1797545517.8034422,
+    "ast_hash": "d6a8ce9912e82d149eaba5912db7b087",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-forest.mjs": {
+    "mtime": 1797543756.275962,
+    "seen": 1797545517.8034437,
+    "ast_hash": "607d4b9daf575a8b6cc787e00aad9f4a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-marks.mjs": {
+    "mtime": 1797543756.2785892,
+    "seen": 1797545517.8034453,
+    "ast_hash": "f1cd7c1654bafcd2443ffc48f5019981",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-metal.mjs": {
+    "mtime": 1797543756.2744575,
+    "seen": 1797545517.8034468,
+    "ast_hash": "67e9d3141157285cc9337683c891f399",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-player.mjs": {
+    "mtime": 1797543756.2656932,
+    "seen": 1797545517.8034484,
+    "ast_hash": "78c68e2e61ed488c64c14c4f683c5ae2",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-rig.mjs": {
+    "mtime": 1797543756.2631872,
+    "seen": 1797545517.8034496,
+    "ast_hash": "18237d644b702a8236a2c73598c8c61d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-rive.mjs": {
+    "mtime": 1797543756.268755,
+    "seen": 1797545517.8034508,
+    "ast_hash": "3d1fce4629ba2740a7ade4ccbbca827b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-routes.mjs": {
+    "mtime": 1797543756.2697601,
+    "seen": 1797545517.8034527,
+    "ast_hash": "8189d7253d3245390acc1642bdadaf41",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-source.mjs": {
+    "mtime": 1797543756.2621882,
+    "seen": 1797545517.8034542,
+    "ast_hash": "c66683ede283c48269df72d4d6e7700d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-stage.mjs": {
+    "mtime": 1797543756.2672389,
+    "seen": 1797545517.8034556,
+    "ast_hash": "9fe33ca89bbc5482b8360458912676a4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-studio.mjs": {
+    "mtime": 1797543756.26775,
+    "seen": 1797545517.8034573,
+    "ast_hash": "435b3018bd1c00457cca7fd8d6bcf806",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-svg.mjs": {
+    "mtime": 1797543756.2651873,
+    "seen": 1797545517.8034592,
+    "ast_hash": "82483b4506d5a1f5d15c6daa60c5db76",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/mascot-swim.mjs": {
+    "mtime": 1797543756.2717607,
+    "seen": 1797545517.803461,
+    "ast_hash": "c919e87be298314527d03ac41ca89d55",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/navigation.mjs": {
+    "mtime": 1797543756.3760004,
+    "seen": 1797545517.8034625,
+    "ast_hash": "c7b729144e7863739d741812a02845a7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/paint-board.mjs": {
+    "mtime": 1797543756.2935665,
+    "seen": 1797545517.8034642,
+    "ast_hash": "06ff5e5fc5c2851e0b734b1cbcfabc50",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/paint-contrast.mjs": {
+    "mtime": 1797543756.2905638,
+    "seen": 1797545517.8034654,
+    "ast_hash": "2560b5072ac65de5d1c24d0a3a85498f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/paint-css.mjs": {
+    "mtime": 1797543756.2915635,
+    "seen": 1797545517.8034673,
+    "ast_hash": "bac4f3d86a0c1ac24d4df437ed2a72b4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/paint-engine.mjs": {
+    "mtime": 1797543756.2885573,
+    "seen": 1797545517.803469,
+    "ast_hash": "cb3a175b29ae97674a5b98c39b0607d4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/paint-roles.mjs": {
+    "mtime": 1797543756.2895582,
+    "seen": 1797545517.8034704,
+    "ast_hash": "ba07b93c6748e9fff1f10ebfc1c028e7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/paint-source.mjs": {
+    "mtime": 1797543756.2925634,
+    "seen": 1797545517.8034716,
+    "ast_hash": "3d3d4761d2c11142734a23d6cc83fb32",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/poster-engine.mjs": {
+    "mtime": 1797543756.2844603,
+    "seen": 1797545517.8034732,
+    "ast_hash": "91aca70978c1a9b1ee8467fbce0a5f0d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/poster-fit.mjs": {
+    "mtime": 1797543756.2833865,
+    "seen": 1797545517.8034747,
+    "ast_hash": "fef48b9ecd79d19fb34478d31467ede0",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/poster-page.mjs": {
+    "mtime": 1797543756.2849927,
+    "seen": 1797545517.8034759,
+    "ast_hash": "b39fa390111a9844b9723cee65810a67",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/poster-source.mjs": {
+    "mtime": 1797543756.2801752,
+    "seen": 1797545517.8034775,
+    "ast_hash": "d7b648e31d88272e6b004a2e7e0b8dc1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/poster-studio.mjs": {
+    "mtime": 1797543756.287032,
+    "seen": 1797545517.803479,
+    "ast_hash": "8d5cd60694ec2f834cc15a392a8efd1b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/poster-words.mjs": {
+    "mtime": 1797543756.2817647,
+    "seen": 1797545517.8034809,
+    "ast_hash": "36ef5e443e00c25aa18903e87bfbf648",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/proc.mjs": {
+    "mtime": 1797543756.4069345,
+    "seen": 1797545517.8034823,
+    "ast_hash": "c8ed067ac9093d27decc2ff0f2ca93df",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/rates-css.mjs": {
+    "mtime": 1797543756.340706,
+    "seen": 1797545517.803484,
+    "ast_hash": "71b43b5475a82ef12a54115c5c75cac5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/rates-model.mjs": {
+    "mtime": 1797543756.3356462,
+    "seen": 1797545517.8034854,
+    "ast_hash": "60d248411436a7cb97cb43dd013ed7b8",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/rates-view.mjs": {
+    "mtime": 1797543756.3397,
+    "seen": 1797545517.803487,
+    "ast_hash": "5b963e251c03a5e42cde452cc2da2413",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/serve.mjs": {
+    "mtime": 1797543756.410957,
+    "seen": 1797545517.8034883,
+    "ast_hash": "d14a9a2001268a9cbc615e4d1aed30f7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/sheet-board.mjs": {
+    "mtime": 1797543756.37111,
+    "seen": 1797545517.8034897,
+    "ast_hash": "bb459b1336b84b0a79d942c4a0221210",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/sheet-source.mjs": {
+    "mtime": 1797543756.370051,
+    "seen": 1797545517.8034914,
+    "ast_hash": "60ebcc7f35c3467e29ccf8b98f28825e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/sign-board.mjs": {
+    "mtime": 1797543756.3272746,
+    "seen": 1797545517.8034925,
+    "ast_hash": "8c7ed984b694aa3e33a9ebda8d99a498",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/sign-draw.mjs": {
+    "mtime": 1797543756.3223991,
+    "seen": 1797545517.803494,
+    "ast_hash": "67561c8904f6133262924c481885da03",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/sign-glyphs.mjs": {
+    "mtime": 1797543756.3208928,
+    "seen": 1797545517.8034954,
+    "ast_hash": "983e50da74684c3273c038dde5717a1a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/sign-motion.mjs": {
+    "mtime": 1797543756.3250165,
+    "seen": 1797545517.803497,
+    "ast_hash": "115a1c6a4c447a91077bfc900c4aca33",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/sign-profile.mjs": {
+    "mtime": 1797543756.3289618,
+    "seen": 1797545517.8034983,
+    "ast_hash": "574e312bb93180ea18139b3f1410e4ed",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/sign-ruler.mjs": {
+    "mtime": 1797543756.3316903,
+    "seen": 1797545517.8034997,
+    "ast_hash": "f93302b4ee40da8b7c0387b9867ba517",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/sign-source.mjs": {
+    "mtime": 1797543756.3239782,
+    "seen": 1797545517.8035011,
+    "ast_hash": "8bd9b5220d1032d41da015086d873c02",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/sign-stamp.mjs": {
+    "mtime": 1797543756.3338816,
+    "seen": 1797545517.8035026,
+    "ast_hash": "f2d7654907c8ee5c24742052c2c4be3d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/story-art.mjs": {
+    "mtime": 1797543756.394328,
+    "seen": 1797545517.803504,
+    "ast_hash": "10f0fc3d35de4d9835fe37a11610dccb",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/story-board.mjs": {
+    "mtime": 1797543756.393327,
+    "seen": 1797545517.8035052,
+    "ast_hash": "3246e2e56a252d95219909a2f2d0e63e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/story-routes.mjs": {
+    "mtime": 1797543756.392328,
+    "seen": 1797545517.8035066,
+    "ast_hash": "eec555b3ae20b018ada6dd71c0bb2403",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/story-sequence.mjs": {
+    "mtime": 1797543756.3903205,
+    "seen": 1797545517.8035083,
+    "ast_hash": "07f57a70b2798c536302d342e479f141",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/story-shift.mjs": {
+    "mtime": 1797543756.3913271,
+    "seen": 1797545517.8035097,
+    "ast_hash": "07ff03900112994ef04e5b5741c4bd89",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/style-catalogue.mjs": {
+    "mtime": 1797543756.382691,
+    "seen": 1797545517.8035114,
+    "ast_hash": "faef33541181549aeedf53b72db0f2df",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/style-export.mjs": {
+    "mtime": 1797543756.3856986,
+    "seen": 1797545517.8035126,
+    "ast_hash": "82b687b841dfdd2c4903631447627a12",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/style-folders.mjs": {
+    "mtime": 1797543756.384698,
+    "seen": 1797545517.803514,
+    "ast_hash": "98bc3be9d476c3db3d4220429b5b1df8",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/style-history.mjs": {
+    "mtime": 1797543756.383698,
+    "seen": 1797545517.8035154,
+    "ast_hash": "3d44146b91d95c671421dc518833f474",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/style-picture.mjs": {
+    "mtime": 1797543756.3811843,
+    "seen": 1797545517.803517,
+    "ast_hash": "75cb15231aeebadf32414184601735ea",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/style-random.mjs": {
+    "mtime": 1797543756.3801842,
+    "seen": 1797545517.8035185,
+    "ast_hash": "10712c9bb1d006ff3c5b859637759217",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/style-type.mjs": {
+    "mtime": 1797543756.412956,
+    "seen": 1797545517.80352,
+    "ast_hash": "3cf2093bcb372000da05b5920fc95c66",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/words-board.mjs": {
+    "mtime": 1797543756.3733115,
+    "seen": 1797545517.8035216,
+    "ast_hash": "84c19d450cee1e0ab2e9a5855cdc2351",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/words-fit.mjs": {
+    "mtime": 1797543756.3722565,
+    "seen": 1797545517.8035233,
+    "ast_hash": "3a1417f8cbcc92a2638db516513d1e91",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/lib/words-source.mjs": {
+    "mtime": 1797543756.3749416,
+    "seen": 1797545517.8035252,
+    "ast_hash": "3da1178f93ba8bd552b1d66520f90052",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/look.mjs": {
+    "mtime": 1797543756.2581751,
+    "seen": 1797545517.8035264,
+    "ast_hash": "b42aa06a118ef4fb3a08ef9044e7df21",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/mascot.mjs": {
+    "mtime": 1797543756.2601879,
+    "seen": 1797545517.8035276,
+    "ast_hash": "a1b3e0b47f68d98852587bc12550acff",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/paint.mjs": {
+    "mtime": 1797543756.414955,
+    "seen": 1797545517.8035293,
+    "ast_hash": "a1d116f199c6326c2afb6626d524428c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/poster.mjs": {
+    "mtime": 1797543756.413953,
+    "seen": 1797545517.803531,
+    "ast_hash": "1bf7608459d7f6180ff1737820d134b9",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/rates.mjs": {
+    "mtime": 1797543756.423526,
+    "seen": 1797545517.8035324,
+    "ast_hash": "032e5a6f95419ce65e93288133c0f314",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/sign.mjs": {
+    "mtime": 1797543756.4224846,
+    "seen": 1797545517.803534,
+    "ast_hash": "70789e2e90e447d23046f6db963c59bc",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/story.mjs": {
+    "mtime": 1797543756.425635,
+    "seen": 1797545517.8035355,
+    "ast_hash": "2233aaafe7756fe50d3df09349aebf99",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/scripts/style.mjs": {
+    "mtime": 1797543756.259182,
+    "seen": 1797545517.8035367,
+    "ast_hash": "1794933451950e4f3596988786bc91ac",
+    "semantic_hash": ""
+  },
+  ".claude/skills/flutter-animations/assets/templates/explicit_animation.dart": {
+    "mtime": 1797544110.126916,
+    "seen": 1797545517.8035378,
+    "ast_hash": "8a0294550742add0c8881f6dc3f11405",
+    "semantic_hash": ""
+  },
+  ".claude/skills/flutter-animations/assets/templates/hero_transition.dart": {
+    "mtime": 1797544110.130917,
+    "seen": 1797545517.8035395,
+    "ast_hash": "d439899c3a8d3ca7830a108e0b5e5cf7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/flutter-animations/assets/templates/implicit_animation.dart": {
+    "mtime": 1797544110.1289167,
+    "seen": 1797545517.8035407,
+    "ast_hash": "da430fa8550d824ee9628e429b1521f6",
+    "semantic_hash": ""
+  },
+  ".claude/skills/flutter-animations/assets/templates/staggered_animation.dart": {
+    "mtime": 1797544110.1299188,
+    "seen": 1797545517.803542,
+    "ast_hash": "a2fb517602a58819ca2abd5f33ec1171",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/scripts/command-metadata.json": {
+    "mtime": 1797543753.8095276,
+    "seen": 1797545517.8035438,
+    "ast_hash": "25890108c53a3cbc0cb35fe19974fbf6",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/scripts/data/font-index-failures.json": {
+    "mtime": 1797543753.8004923,
+    "seen": 1797545517.803545,
+    "ast_hash": "5b4fd9d1631c390b9c5883d951b03983",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/scripts/data/font-index.json": {
+    "mtime": 1797543753.7984838,
+    "seen": 1797545517.8035467,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/scripts/impeccable": {
+    "mtime": 1797543753.8040066,
+    "seen": 1797545517.803548,
+    "ast_hash": "ee1490e8b57769e7f6d13a8a1da73f88",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/scripts/live-browser-dom.js": {
+    "mtime": 1797543753.8578458,
+    "seen": 1797545517.8035495,
+    "ast_hash": "b4388522022e65dc3c1da80468ae4be8",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/scripts/live-browser-ignores.js": {
+    "mtime": 1797543753.8060145,
+    "seen": 1797545517.8035507,
+    "ast_hash": "4dd211f0e313ef2e68ecb9cebb5139fa",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/scripts/live-browser-session.js": {
+    "mtime": 1797543753.859857,
+    "seen": 1797545517.803552,
+    "ast_hash": "04f86d2abf096aef2422b69ddf9f9df7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/scripts/live-browser.js": {
+    "mtime": 1797543753.8125944,
+    "seen": 1797545517.8035533,
+    "ast_hash": "7853a323032c498115aeda9bb36ed990",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/scripts/modern-screenshot.umd.js": {
+    "mtime": 1797543753.808527,
+    "seen": 1797545517.8035548,
+    "ast_hash": "c6afaf6ebceb162206f6a2e5b0ed653c",
+    "semantic_hash": ""
+  },
+  "app_movil_dinerop/lib/core/motion/app_motion.dart": {
+    "mtime": 1797544226.881108,
+    "seen": 1797545517.803598,
+    "ast_hash": "81a3e998578e8101d081556e179951a4",
+    "semantic_hash": ""
+  },
+  "app_movil_dinerop/lib/core/motion/app_page_transitions.dart": {
+    "mtime": 1797544501.4511304,
+    "seen": 1797545517.8035996,
+    "ast_hash": "41ba116d515de6c3c404ec31dc559fcc",
+    "semantic_hash": ""
+  },
+  "app_movil_dinerop/lib/shared/widgets/app_animated.dart": {
+    "mtime": 1797544501.256665,
+    "seen": 1797545517.803728,
+    "ast_hash": "8467b4682f7339ee8f8073aa0a41c3ef",
+    "semantic_hash": ""
+  },
+  "app_movil_dinerop/lib/shared/widgets/app_skeleton.dart": {
+    "mtime": 1797544418.592797,
+    "seen": 1797545517.8037412,
+    "ast_hash": "d50039d0e92403898aa422760200e93f",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/java/com/markup/dinerop/auth/entity/CooperativeAccessLevel.java": {
+    "mtime": 1795394168.6620991,
+    "seen": 1797545517.803871,
+    "ast_hash": "37cb2159cfb692414bef80d9209e0ecf",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/java/com/markup/dinerop/auth/service/CooperativeAccessService.java": {
+    "mtime": 1795394844.340461,
+    "seen": 1797545517.8039079,
+    "ast_hash": "76abae3595e5b9c88efd0ebc946e4fde",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/java/com/markup/dinerop/cooperative/domain/entity/CooperativeBranch.java": {
+    "mtime": 1795394119.0493643,
+    "seen": 1797545517.8039176,
+    "ast_hash": "4fc069e91cf2cfc46dd8845c9b2eeb6d",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/java/com/markup/dinerop/cooperative/domain/repository/CooperativeBranchRepository.java": {
+    "mtime": 1795394372.0613337,
+    "seen": 1797545517.8039405,
+    "ast_hash": "7c15ee9a861275f42ebf048b819cd597",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/java/com/markup/dinerop/cooperative/domain/service/DevelopmentBranchBackfill.java": {
+    "mtime": 1795394723.50412,
+    "seen": 1797545517.8039572,
+    "ast_hash": "dceafc428eae42767c3107607fa1379a",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/java/com/markup/dinerop/cooperative/dto/CooperativeBranchDto.java": {
+    "mtime": 1795394119.0528803,
+    "seen": 1797545517.8039637,
+    "ast_hash": "aa41ec4ea85170b913445bcc488a376d",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/java/com/markup/dinerop/cooperative/dto/CooperativeBranchRequest.java": {
+    "mtime": 1795394405.0290494,
+    "seen": 1797545517.8039649,
+    "ast_hash": "b40005dfbc6c8a09eb175056326c5040",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/java/com/markup/dinerop/cooperative/infrastructure/web/CooperativeBranchController.java": {
+    "mtime": 1795394702.359444,
+    "seen": 1797545517.804,
+    "ast_hash": "6ae25d9d150a35bf8ecb6ad632b78a7a",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/resources/db/migration/V10__central_investment_calculation_setting.sql": {
+    "mtime": 1795045464.9068272,
+    "seen": 1797545517.8042142,
+    "ast_hash": "05f6d06a3bd5b944446e8e97a9638a6e",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/resources/db/migration/V11__cooperative_branches_and_user_scope.sql": {
+    "mtime": 1795394464.212821,
+    "seen": 1797545517.8042157,
+    "ast_hash": "c40fcd228976bdf32995f47c335cddd3",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/resources/db/migration/V1__initial_legacy_schema.sql": {
+    "mtime": 1795107178.9437606,
+    "seen": 1797545517.8042169,
+    "ast_hash": "6ceda8a90d5d85d016508021fba1b8a9",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/resources/db/migration/V2__guarantor_profiles_and_credit_evaluations.sql": {
+    "mtime": 1794794622.767991,
+    "seen": 1797545517.804218,
+    "ast_hash": "68d883866880907dbbe826cb8d24eac3",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/resources/db/migration/V3__cooperative_products_and_invitation_fields.sql": {
+    "mtime": 1794873137.746488,
+    "seen": 1797545517.8042195,
+    "ast_hash": "3e1dd1a89ded02cb6970bfc7428289f0",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/resources/db/migration/V4__investment_flow.sql": {
+    "mtime": 1794934223.8082206,
+    "seen": 1797545517.8042204,
+    "ast_hash": "e7a6711ebae9e149229f49312ab88726",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/resources/db/migration/V5__investment_acceptance_details.sql": {
+    "mtime": 1794936291.8089027,
+    "seen": 1797545517.8042216,
+    "ast_hash": "9c16ed1ba787d84c043e82345f12b77f",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/resources/db/migration/V6__credit_product_categories.sql": {
+    "mtime": 1794948696.1584854,
+    "seen": 1797545517.804223,
+    "ast_hash": "784ae79488e0b22b77428905b0d594d6",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/resources/db/migration/V7__investment_registration_parish.sql": {
+    "mtime": 1795014529.0931263,
+    "seen": 1797545517.804224,
+    "ast_hash": "3cde083c6f9e35d4ab21a2751411da3e",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/resources/db/migration/V8__password_reset_otp_challenge.sql": {
+    "mtime": 1795029259.5655255,
+    "seen": 1797545517.8042252,
+    "ast_hash": "5c8b5c869ff2a4dd970349564a6eb9dd",
+    "semantic_hash": ""
+  },
+  "dinerop-backend/src/main/resources/db/migration/V9__enforce_one_active_standard_product_per_cooperative.sql": {
+    "mtime": 1795044579.6293697,
+    "seen": 1797545517.8042266,
+    "ast_hash": "f3c17055a2d8f4fee6c54a7cef087ceb",
+    "semantic_hash": ""
+  },
+  "dinerup-app/src/api/cooperativeBranches.api.ts": {
+    "mtime": 1795394498.492944,
+    "seen": 1797545517.804267,
+    "ast_hash": "0c4e381376d8a3388a10a6a23b6a341c",
+    "semantic_hash": ""
+  },
+  "dinerup-app/src/components/cooperative/CooperativeBranchesPanel.tsx": {
+    "mtime": 1795394498.4944508,
+    "seen": 1797545517.804282,
+    "ast_hash": "6f5212e327fb569af7b657930a1786eb",
+    "semantic_hash": ""
+  },
+  ".claude/agents/impeccable-asset-producer.md": {
+    "mtime": 1797543753.970202,
+    "seen": 1797545517.8045747,
+    "ast_hash": "6beb5d88bcfa902775e7d1c191c4cdf0",
+    "semantic_hash": ""
+  },
+  ".claude/agents/impeccable-documenter.md": {
+    "mtime": 1797543753.9722006,
+    "seen": 1797545517.8045762,
+    "ast_hash": "8d2c7cb64c03a1a3ab7375b5fdc44e96",
+    "semantic_hash": ""
+  },
+  ".claude/agents/impeccable-finish-reviewer.md": {
+    "mtime": 1797543753.9742007,
+    "seen": 1797545517.804578,
+    "ast_hash": "a2453310d196ee64edec5f19aaa704b0",
+    "semantic_hash": ""
+  },
+  ".claude/agents/impeccable-manual-edit-applier.md": {
+    "mtime": 1797543753.976201,
+    "seen": 1797545517.8045795,
+    "ast_hash": "7ca896e711a9b22bdf3c56fe04edfc3f",
+    "semantic_hash": ""
+  },
+  ".claude/agents/impeccable-motion-reviewer.md": {
+    "mtime": 1797543753.979224,
+    "seen": 1797545517.804581,
+    "ast_hash": "995f9ea8a8612fe83ac557d3f4c32e35",
+    "semantic_hash": ""
+  },
+  ".claude/skills/animate/RECIPES.md": {
+    "mtime": 1797543754.1453257,
+    "seen": 1797545517.804582,
+    "ast_hash": "5333039de4d156691107c47e171a2927",
+    "semantic_hash": ""
+  },
+  ".claude/skills/animate/SKILL.md": {
+    "mtime": 1797543754.1463273,
+    "seen": 1797545517.8045833,
+    "ast_hash": "9dfa2bbbfaf7be26b5277710488e3598",
+    "semantic_hash": ""
+  },
+  ".claude/skills/animation-performance/SKILL.md": {
+    "mtime": 1797543754.244061,
+    "seen": 1797545517.8045847,
+    "ast_hash": "b041a41862d4fd0746cc3686c0afd600",
+    "semantic_hash": ""
+  },
+  ".claude/skills/animation-vocabulary/SKILL.md": {
+    "mtime": 1797543754.3417597,
+    "seen": 1797545517.8045862,
+    "ast_hash": "80e29a0e179b87a4412417ecc3ef2fd4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/apple-design/SKILL.md": {
+    "mtime": 1797543754.433252,
+    "seen": 1797545517.8045876,
+    "ast_hash": "5cf8a2f3628802924138a8c62bb9aadf",
+    "semantic_hash": ""
+  },
+  ".claude/skills/ask-emil/SKILL.md": {
+    "mtime": 1797543754.5254927,
+    "seen": 1797545517.8045888,
+    "ast_hash": "69ac49213edd5ef6ac53c39dc032d7d3",
+    "semantic_hash": ""
+  },
+  ".claude/skills/ask-sonner/API.md": {
+    "mtime": 1797543754.611919,
+    "seen": 1797545517.8045897,
+    "ast_hash": "6e22e088f83e9986a611d0ffd054bbf6",
+    "semantic_hash": ""
+  },
+  ".claude/skills/ask-sonner/SKILL.md": {
+    "mtime": 1797543754.6134272,
+    "seen": 1797545517.8045912,
+    "ast_hash": "e31c55553e8289b1c96fff1c32a2c2da",
+    "semantic_hash": ""
+  },
+  ".claude/skills/break-ui/CATALOG.md": {
+    "mtime": 1797543754.700863,
+    "seen": 1797545517.8045924,
+    "ast_hash": "b45179d7ce9cfed9056ea13d2043247b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/break-ui/SKILL.md": {
+    "mtime": 1797543754.7018616,
+    "seen": 1797545517.8045933,
+    "ast_hash": "2edc716a0379b55de74122416345c16a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/choreograph/RECIPES.md": {
+    "mtime": 1797543754.79968,
+    "seen": 1797545517.804595,
+    "ast_hash": "169f8576d0a061967ed201c2d40878df",
+    "semantic_hash": ""
+  },
+  ".claude/skills/choreograph/SKILL.md": {
+    "mtime": 1797543754.8007505,
+    "seen": 1797545517.8045962,
+    "ast_hash": "945ba965088079cbd7dea9b6112595ab",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/SKILL.md": {
+    "mtime": 1797543756.1552148,
+    "seen": 1797545517.8045976,
+    "ast_hash": "91218b0c948000f2c4538a5ac7e76a41",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/assets/fonts/familjen-grotesk/OFL.txt": {
+    "mtime": 1797543756.442644,
+    "seen": 1797545517.8045988,
+    "ast_hash": "92550267c52d4354408284d01101ec47",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/assets/fonts/figtree/OFL.txt": {
+    "mtime": 1797543756.4389849,
+    "seen": 1797545517.8046,
+    "ast_hash": "a946e88e6dc2ee0873f2bce79a52d99b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/assets/fonts/instrument-sans/OFL.txt": {
+    "mtime": 1797543756.4462957,
+    "seen": 1797545517.8046012,
+    "ast_hash": "05fb8baeaf52702a1daa024734966d30",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/assets/fonts/public-sans/OFL.txt": {
+    "mtime": 1797543756.449907,
+    "seen": 1797545517.8046024,
+    "ast_hash": "4dbd10435a3fb040ebe03f87ce57de45",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/assets/lettering/anton/OFL.txt": {
+    "mtime": 1797543756.4545,
+    "seen": 1797545517.8046036,
+    "ast_hash": "df915ced4ba890fd77514a529bfb7a98",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/assets/lettering/bricolage-grotesque/OFL.txt": {
+    "mtime": 1797543756.4575,
+    "seen": 1797545517.804605,
+    "ast_hash": "3a1bd1ef3bdd57276dbf64cda7ed0bf1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/assets/lettering/jost/OFL.txt": {
+    "mtime": 1797543756.4655147,
+    "seen": 1797545517.804606,
+    "ast_hash": "eb64f6551a7a1f2b417b9588759a1aa1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/assets/lettering/newsreader/OFL.txt": {
+    "mtime": 1797543756.4600067,
+    "seen": 1797545517.8046072,
+    "ast_hash": "1738a90899631a6ba5dff435d25a0627",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/assets/lettering/tenor-sans/OFL.txt": {
+    "mtime": 1797543756.462514,
+    "seen": 1797545517.8046083,
+    "ast_hash": "1dbd72efd1d45875091e154bfae572e4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/assets/poster/anybody/OFL.txt": {
+    "mtime": 1797543756.4292912,
+    "seen": 1797545517.8046098,
+    "ast_hash": "7711c0df6ea22aca29914930eb569b4c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/references/writing.md": {
+    "mtime": 1797543756.1583817,
+    "seen": 1797545517.804611,
+    "ast_hash": "7399c44a97033f1c65e7334a4b9bddc9",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/subskills/character/SKILL.md": {
+    "mtime": 1797543756.242974,
+    "seen": 1797545517.8046122,
+    "ast_hash": "88ead629789646ed6536d58d31cc6ed2",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/subskills/character/drawing.md": {
+    "mtime": 1797543756.2450516,
+    "seen": 1797545517.8046134,
+    "ast_hash": "67afc7c5149952d0d38d5c9a1b3b143e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/subskills/index/SKILL.md": {
+    "mtime": 1797543756.1725137,
+    "seen": 1797545517.8046145,
+    "ast_hash": "4aa409095d78589287500f12b1f06644",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/subskills/objects/SKILL.md": {
+    "mtime": 1797543756.1669033,
+    "seen": 1797545517.804616,
+    "ast_hash": "f89979a5ed25758087c3ce76e688ccec",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/subskills/operations/SKILL.md": {
+    "mtime": 1797543756.2495728,
+    "seen": 1797545517.8046172,
+    "ast_hash": "87d4ad616b18cf4763814f6113b48ba5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/subskills/photographic/SKILL.md": {
+    "mtime": 1797543756.162389,
+    "seen": 1797545517.8046184,
+    "ast_hash": "a787ed13d071be8235a14d0b914a2828",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/subskills/print/SKILL.md": {
+    "mtime": 1797543756.2521498,
+    "seen": 1797545517.8046196,
+    "ast_hash": "8067e1417b03e15155437f202fd53575",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/subskills/signal/SKILL.md": {
+    "mtime": 1797543756.1745205,
+    "seen": 1797545517.8046205,
+    "ast_hash": "b12ee0261d9d495f7abdd35eb4ed9235",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/subskills/space/SKILL.md": {
+    "mtime": 1797543756.1639044,
+    "seen": 1797545517.804622,
+    "ast_hash": "814e34ae5aa40574d8b85c8074683ff5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/subskills/type/SKILL.md": {
+    "mtime": 1797543756.169414,
+    "seen": 1797545517.804623,
+    "ast_hash": "d9fea1071da59c27f22241856e7af97b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-taste-frontend/subskills/workspace/SKILL.md": {
+    "mtime": 1797543756.2475655,
+    "seen": 1797545517.804624,
+    "ast_hash": "0115f4f695d154cd24cd35897b446d6c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/emil-design-eng/SKILL.md": {
+    "mtime": 1797543754.8933437,
+    "seen": 1797545517.8046257,
+    "ast_hash": "176d5b5e6d1712466356efbef3506d78",
+    "semantic_hash": ""
+  },
+  ".claude/skills/find-animation-opportunities/SKILL.md": {
+    "mtime": 1797543754.986122,
+    "seen": 1797545517.8046267,
+    "ast_hash": "efd39380c5c9d15c433ab3f12b2c7e95",
+    "semantic_hash": ""
+  },
+  ".claude/skills/fix-layout-shift/CATALOG.md": {
+    "mtime": 1797543755.0763822,
+    "seen": 1797545517.8046281,
+    "ast_hash": "d8adaa9b2ce91950bc5875f3ad1e53b8",
+    "semantic_hash": ""
+  },
+  ".claude/skills/fix-layout-shift/SKILL.md": {
+    "mtime": 1797543755.077886,
+    "seen": 1797545517.8046293,
+    "ast_hash": "44d99bafb09040ad652af54db95a81d3",
+    "semantic_hash": ""
+  },
+  ".claude/skills/flutter-animating-apps/SKILL.md": {
+    "mtime": 1797544110.2367723,
+    "seen": 1797545517.8046305,
+    "ast_hash": "42d9ee9b564a8ced57f7c540781b6203",
+    "semantic_hash": ""
+  },
+  ".claude/skills/flutter-animations/SKILL.md": {
+    "mtime": 1797544110.1243992,
+    "seen": 1797545517.8046317,
+    "ast_hash": "369768697119858df2df93158920d502",
+    "semantic_hash": ""
+  },
+  ".claude/skills/flutter-animations/references/curves.md": {
+    "mtime": 1797544110.1395087,
+    "seen": 1797545517.8046331,
+    "ast_hash": "9268271e88beb1222ec7ca335a6c9874",
+    "semantic_hash": ""
+  },
+  ".claude/skills/flutter-animations/references/explicit.md": {
+    "mtime": 1797544110.1329167,
+    "seen": 1797545517.8046343,
+    "ast_hash": "4d06aa5d373dbd2f1786c0011766723b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/flutter-animations/references/hero.md": {
+    "mtime": 1797544110.134422,
+    "seen": 1797545517.8046358,
+    "ast_hash": "4076f5f2944a7e71129e8c5d10e77c63",
+    "semantic_hash": ""
+  },
+  ".claude/skills/flutter-animations/references/implicit.md": {
+    "mtime": 1797544110.1359427,
+    "seen": 1797545517.8046367,
+    "ast_hash": "533ace0b88e2a732210281ec5f422eb6",
+    "semantic_hash": ""
+  },
+  ".claude/skills/flutter-animations/references/physics.md": {
+    "mtime": 1797544110.1375058,
+    "seen": 1797545517.8046381,
+    "ast_hash": "90d2f302e147230e31b102e3ff1d6597",
+    "semantic_hash": ""
+  },
+  ".claude/skills/flutter-animations/references/staggered.md": {
+    "mtime": 1797544110.1385067,
+    "seen": 1797545517.8046396,
+    "ast_hash": "0e38dd997f5b612344b10fe0fcfb610c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/gestures/SKILL.md": {
+    "mtime": 1797543755.1675375,
+    "seen": 1797545517.8046405,
+    "ast_hash": "1d37a21449debca94fd74282794b785d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/SKILL.md": {
+    "mtime": 1797543753.861423,
+    "seen": 1797545517.8046417,
+    "ast_hash": "b98b2a7eb6bdafad9a3b6f8a21842aed",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/adapt.md": {
+    "mtime": 1797543753.8644252,
+    "seen": 1797545517.8046432,
+    "ast_hash": "2c3ae79cad76fd84a569674e63be1073",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/adapt.native.md": {
+    "mtime": 1797543753.8634212,
+    "seen": 1797545517.804644,
+    "ast_hash": "e0dbfc9a2bc5f263154a07ad90586e09",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/android.md": {
+    "mtime": 1797543753.8654208,
+    "seen": 1797545517.8046453,
+    "ast_hash": "23f1706399d0efe4093f98c8df19edb8",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/animate.md": {
+    "mtime": 1797543753.8855608,
+    "seen": 1797545517.8046467,
+    "ast_hash": "f1a77c012e98a2c5f5138f7d26fbd315",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/audit.md": {
+    "mtime": 1797543753.9078135,
+    "seen": 1797545517.8046477,
+    "ast_hash": "6f30f38af6747b27ee4f71209769fb16",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/audit.native.md": {
+    "mtime": 1797543753.9118237,
+    "seen": 1797545517.8046489,
+    "ast_hash": "038f629155de64037006cdf65c807a82",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/bolder.md": {
+    "mtime": 1797543753.9239302,
+    "seen": 1797545517.80465,
+    "ast_hash": "1ee9b966e6b32bbdda96916799eb0510",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/clarify.md": {
+    "mtime": 1797543753.9088178,
+    "seen": 1797545517.8046513,
+    "ast_hash": "3763b3dbb5e5d9f00b4d82f00664e3b4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/colorize.md": {
+    "mtime": 1797543753.9219205,
+    "seen": 1797545517.8046522,
+    "ast_hash": "8ce0379650affa0d86fcd85c5b10379a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/component-review.md": {
+    "mtime": 1797543753.910824,
+    "seen": 1797545517.8046534,
+    "ast_hash": "8976259275a4ad618cf6ca0211f80c2b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/craft-floor.md": {
+    "mtime": 1797543753.9128234,
+    "seen": 1797545517.8046546,
+    "ast_hash": "9a4abe4de933378e0b892bc6a2f1582f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/craft.md": {
+    "mtime": 1797543753.8977232,
+    "seen": 1797545517.8046556,
+    "ast_hash": "d27896066a5b2752e31873c3772e2803",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/critique-rubric.md": {
+    "mtime": 1797543753.9073088,
+    "seen": 1797545517.804657,
+    "ast_hash": "532880edadfdb78bcab2e67fdf6eb113",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/critique.md": {
+    "mtime": 1797543753.8942146,
+    "seen": 1797545517.804658,
+    "ast_hash": "7449b84f97583d9d6e9b3dc7e16cd313",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/degraded/asset-producer.md": {
+    "mtime": 1797543753.9168262,
+    "seen": 1797545517.8046591,
+    "ast_hash": "331f480d22481f5ee4b215602ac963d5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/degraded/documenter.md": {
+    "mtime": 1797543753.920347,
+    "seen": 1797545517.8046603,
+    "ast_hash": "cfeda6738b453216b34ea79f336deed4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/degraded/finish-reviewer.md": {
+    "mtime": 1797543753.918331,
+    "seen": 1797545517.8046618,
+    "ast_hash": "9b55aa3b0d29139ce7696fa85ceb4ff0",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/degraded/manual-edit-applier.md": {
+    "mtime": 1797543753.9158237,
+    "seen": 1797545517.804663,
+    "ast_hash": "f99698489518571ee2e46601830851e1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/degraded/motion-reviewer.md": {
+    "mtime": 1797543753.9193377,
+    "seen": 1797545517.8046644,
+    "ast_hash": "656a7319d4221a9457eef09b9f9d3165",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/delight.md": {
+    "mtime": 1797543753.9017346,
+    "seen": 1797545517.8046653,
+    "ast_hash": "a32b99a19de5c15fa3df42f6f01396d5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/distill.md": {
+    "mtime": 1797543753.9063017,
+    "seen": 1797545517.8046665,
+    "ast_hash": "80f161166fe08ddca9101f05ef51a949",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/doctor.md": {
+    "mtime": 1797543753.8885972,
+    "seen": 1797545517.8046677,
+    "ast_hash": "d1bf649ce0671dec8025d28b37b988ff",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/document.md": {
+    "mtime": 1797543753.871446,
+    "seen": 1797545517.804669,
+    "ast_hash": "2e142e8855f9e64b72d47bbaa2c94623",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/extract.md": {
+    "mtime": 1797543753.9027367,
+    "seen": 1797545517.8046699,
+    "ast_hash": "ada29fe12b5e8f56409c63993b2e47b0",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/generate.md": {
+    "mtime": 1797543753.898729,
+    "seen": 1797545517.8046713,
+    "ast_hash": "701d2f95a603aae22b949bfb846c8f9b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/harden.md": {
+    "mtime": 1797543753.8825607,
+    "seen": 1797545517.8046725,
+    "ast_hash": "523bd21a4a6de343fa4da833a716174c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/hooks.md": {
+    "mtime": 1797543753.8895993,
+    "seen": 1797545517.804674,
+    "ast_hash": "8063b7bd1b9cd50cf3270d81b6e1b6a9",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/init.md": {
+    "mtime": 1797543753.9098241,
+    "seen": 1797545517.8046749,
+    "ast_hash": "702c20ff515cc9de0e3eba432489a70f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/ios.md": {
+    "mtime": 1797543753.8952167,
+    "seen": 1797545517.804676,
+    "ast_hash": "91ad1ec9152100168db6ec1079c0ad6b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/layout.md": {
+    "mtime": 1797543753.8744419,
+    "seen": 1797545517.804677,
+    "ast_hash": "fddcd18ab5de16cbb9ce4076a385a1b9",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/live-setup.md": {
+    "mtime": 1797543753.9047365,
+    "seen": 1797545517.8046782,
+    "ast_hash": "a16064f8721f03da9311d1fcbd555055",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/live.md": {
+    "mtime": 1797543753.8724442,
+    "seen": 1797545517.8046792,
+    "ast_hash": "160b6bf2daa8676bed1927971097f6c0",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/mode-operate.md": {
+    "mtime": 1797543753.8760169,
+    "seen": 1797545517.8046803,
+    "ast_hash": "a45e62e783aba3f0e096975c87b90635",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/mode-persuade.md": {
+    "mtime": 1797543753.8780437,
+    "seen": 1797545517.8046818,
+    "ast_hash": "7edde066e47e10064df70747ecd4a3d7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/mode-read.md": {
+    "mtime": 1797543753.8790503,
+    "seen": 1797545517.804683,
+    "ast_hash": "f79c4fea9de2c26da6d3bc7d78bc98dd",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/new-work-comp.md": {
+    "mtime": 1797543753.8805552,
+    "seen": 1797545517.8046844,
+    "ast_hash": "dd5f64a7de7773dc47fd770d64405aa7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/new-work-world.md": {
+    "mtime": 1797543753.873443,
+    "seen": 1797545517.8046856,
+    "ast_hash": "d7a5c3d3679e633d3f782457d8a088ce",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/new-work.md": {
+    "mtime": 1797543753.8845627,
+    "seen": 1797545517.8046865,
+    "ast_hash": "f46057871c8bd51ec3b60e141602fa1b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/onboard.md": {
+    "mtime": 1797543753.866927,
+    "seen": 1797545517.8046882,
+    "ast_hash": "3ca89b53d789e0491ca658b62fe45059",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/operate.md": {
+    "mtime": 1797543753.8674304,
+    "seen": 1797545517.8046892,
+    "ast_hash": "1acabd5185e1b6f92a5aa1a204e89706",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/optimize.md": {
+    "mtime": 1797543753.8694377,
+    "seen": 1797545517.8046901,
+    "ast_hash": "af1a701231da16fb6354a78ee46d9fd7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/overdrive.md": {
+    "mtime": 1797543753.9138236,
+    "seen": 1797545517.8046916,
+    "ast_hash": "4e6557c0a25940e1a71668b9d7dffc0e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/polish.md": {
+    "mtime": 1797543753.8815596,
+    "seen": 1797545517.8046925,
+    "ast_hash": "f95d7ca82dce62412d4971e640109696",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/quieter.md": {
+    "mtime": 1797543753.9037342,
+    "seen": 1797545517.8046937,
+    "ast_hash": "11c8bc46140e26f113ee42269edaf284",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/region-map.md": {
+    "mtime": 1797543753.8870656,
+    "seen": 1797545517.8046951,
+    "ast_hash": "b6b5ec48ee28838fb9464a907da57ab6",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/routing.md": {
+    "mtime": 1797543753.877538,
+    "seen": 1797545517.8046963,
+    "ast_hash": "5d00889ba800a180c736abdc4c67f239",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/shape.md": {
+    "mtime": 1797543753.8932157,
+    "seen": 1797545517.8046973,
+    "ast_hash": "0fa2643835e619db2acbc31b371e06cf",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/typeset.md": {
+    "mtime": 1797543753.891209,
+    "seen": 1797545517.8046987,
+    "ast_hash": "8831e97f0e121acd0a969d5f160ca314",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/visualize.md": {
+    "mtime": 1797543753.8962166,
+    "seen": 1797545517.8047,
+    "ast_hash": "3c22a52b36d0a4c529a4ae8db8e01a3e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/scripts/engine-checksums.txt": {
+    "mtime": 1797543753.792878,
+    "seen": 1797545517.8047009,
+    "ast_hash": "7f8f3b8e3f20be046268553213ac5c5f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/improve-animations/AUDIT.md": {
+    "mtime": 1797543755.2791367,
+    "seen": 1797545517.8047023,
+    "ast_hash": "c3f81813ab6f2ec248024c94e48d85ba",
+    "semantic_hash": ""
+  },
+  ".claude/skills/improve-animations/PLAN-TEMPLATE.md": {
+    "mtime": 1797543755.2801366,
+    "seen": 1797545517.8047037,
+    "ast_hash": "51aa9ead9d023e98c7d1620b776bca60",
+    "semantic_hash": ""
+  },
+  ".claude/skills/improve-animations/SKILL.md": {
+    "mtime": 1797543755.278128,
+    "seen": 1797545517.8047051,
+    "ast_hash": "6221f6723bd78ae256c3419053e66779",
+    "semantic_hash": ""
+  },
+  ".claude/skills/interrupt-ui/SKILL.md": {
+    "mtime": 1797543755.3811548,
+    "seen": 1797545517.8047063,
+    "ast_hash": "4c644531d51196ae4a3cd89d06f25c75",
+    "semantic_hash": ""
+  },
+  ".claude/skills/learn-taste/SKILL.md": {
+    "mtime": 1797543755.4849763,
+    "seen": 1797545517.8047078,
+    "ast_hash": "c422e1937f3fc2280fa926835d1e2b8f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/mobile-native/SKILL.md": {
+    "mtime": 1797543755.5827596,
+    "seen": 1797545517.8047092,
+    "ast_hash": "138cce76252993e5f1d28ac823fdc578",
+    "semantic_hash": ""
+  },
+  ".claude/skills/pick-ui-library/SKILL.md": {
+    "mtime": 1797543755.6780486,
+    "seen": 1797545517.8047104,
+    "ast_hash": "46ad27673f49ff9ad60dd8a2bbb33a99",
+    "semantic_hash": ""
+  },
+  ".claude/skills/prototype/PICKER.md": {
+    "mtime": 1797543755.770145,
+    "seen": 1797545517.8047116,
+    "ast_hash": "734b797368c6f32f83b8a2f89f33e897",
+    "semantic_hash": ""
+  },
+  ".claude/skills/prototype/SKILL.md": {
+    "mtime": 1797543755.7726574,
+    "seen": 1797545517.804713,
+    "ast_hash": "d971d5a2d7f982629d5bda413619d499",
+    "semantic_hash": ""
+  },
+  ".claude/skills/remove-animations/SKILL.md": {
+    "mtime": 1797543755.8658245,
+    "seen": 1797545517.8047142,
+    "ast_hash": "11109a498114c9c75b99d4421908f506",
+    "semantic_hash": ""
+  },
+  ".claude/skills/review-animations/SKILL.md": {
+    "mtime": 1797543755.9618948,
+    "seen": 1797545517.8047156,
+    "ast_hash": "2f68d1919dba82e0405c68360c1d534c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/review-animations/STANDARDS.md": {
+    "mtime": 1797543755.9608958,
+    "seen": 1797545517.8047166,
+    "ast_hash": "c3abd6a7f703ea55328f3e8aa71954a8",
+    "semantic_hash": ""
+  },
+  ".claude/skills/taste-copywriting/SKILL.md": {
+    "mtime": 1797543756.512285,
+    "seen": 1797545517.8047178,
+    "ast_hash": "dd0e63e4a3a223716a7cedfd80197f86",
+    "semantic_hash": ""
+  },
+  ".claude/skills/ui-research/SKILL.md": {
+    "mtime": 1797543756.058579,
+    "seen": 1797545517.8047192,
+    "ast_hash": "9825b3515d2902d36b4ef142875bb7dd",
     "semantic_hash": ""
   },
   "dinerup-app/package-lock.json": {
