@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/motion/app_motion.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../credit/data/models/client_credit_request.dart';
 import '../../../credit/data/models/credit_enums.dart';
@@ -12,6 +13,7 @@ import '../../../dolarito/models/dolarito_reaction.dart';
 import '../../../dolarito/services/dolarito_service.dart';
 import '../../../investment/data/models/investment_models.dart';
 import '../../../../shared/widgets/app_animated.dart';
+import '../../../../shared/widgets/app_trace_border.dart';
 import '../../../../shared/widgets/app_skeleton.dart';
 
 const _navy = Color(0xFF142B4A);
@@ -898,25 +900,32 @@ class _ApplicationCard extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(13, 12, 13, 5),
-    decoration: BoxDecoration(
-      gradient: const LinearGradient(
-        colors: [Colors.white, Color(0xFFF5FAFC)],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      ),
-      border: Border.all(color: const Color(0xFFE4EBF1)),
-      borderRadius: BorderRadius.circular(21),
-      boxShadow: const [
-        BoxShadow(
-          color: Color(0x0D142B4A),
-          blurRadius: 12,
-          offset: Offset(0, 4),
+  Widget build(BuildContext context) => AppTraceBorder(
+    color: _teal,
+    radius: 21,
+    delay: const Duration(milliseconds: 250),
+    duration: const Duration(milliseconds: 1500),
+    waveOrigin: Alignment.topLeft,
+    child: Container(
+      padding: const EdgeInsets.fromLTRB(13, 12, 13, 5),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Colors.white, Color(0xFFF5FAFC)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
-      ],
+        border: Border.all(color: const Color(0xFFE4EBF1)),
+        borderRadius: BorderRadius.circular(21),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0D142B4A),
+            blurRadius: 12,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      child: child,
     ),
-    child: child,
   );
 }
 
@@ -1207,10 +1216,7 @@ class _CreditStepper extends StatelessWidget {
               ),
               if (index < _labels.length)
                 Expanded(
-                  child: Container(
-                    height: 2,
-                    color: index < step ? _teal : const Color(0xFFD9E2EA),
-                  ),
+                  child: _StepLine(index: index, filled: index < step),
                 ),
             ],
           ],
@@ -1267,7 +1273,7 @@ class _StepDot extends StatelessWidget {
         : (complete || current)
         ? _teal
         : const Color(0xFFD9E2EA);
-    return AnimatedContainer(
+    final dot = AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       width: 20,
       height: 20,
@@ -1290,6 +1296,72 @@ class _StepDot extends StatelessWidget {
         color: Colors.white,
         size: complete || rejected && current ? 14 : 8,
       ),
+    );
+    // El paso en curso emite ondas suaves: la solicitud sigue avanzando.
+    final inProgress = current && !rejected && !accepted;
+    return _StepPop(
+      delayMs: 150 + index * 180,
+      child: inProgress ? AppPulseRings(color: color, child: dot) : dot,
+    );
+  }
+}
+
+/// Tramo entre pasos: se llena de izquierda a derecha, uno tras otro.
+class _StepLine extends StatelessWidget {
+  const _StepLine({required this.index, required this.filled});
+
+  final int index;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = AppMotion.reduced(context);
+    final startMs = 200 + index * 260;
+    final totalMs = startMs + 420;
+    return Stack(
+      alignment: Alignment.centerLeft,
+      children: [
+        Container(height: 2, color: const Color(0xFFD9E2EA)),
+        if (filled)
+          TweenAnimationBuilder<double>(
+            tween: Tween(begin: reduced ? 1 : 0, end: 1),
+            duration: Duration(milliseconds: reduced ? 0 : totalMs),
+            curve: Interval(startMs / totalMs, 1, curve: Curves.easeInOut),
+            builder: (context, value, _) => FractionallySizedBox(
+              widthFactor: value,
+              child: Container(
+                height: 2,
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(colors: [_teal, Color(0xFF3BD8C4)]),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Aparición con rebote, retrasada.
+class _StepPop extends StatelessWidget {
+  const _StepPop({required this.delayMs, required this.child});
+
+  final int delayMs;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (AppMotion.reduced(context)) return child;
+    final totalMs = delayMs + 380;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: totalMs),
+      curve: Interval(delayMs / totalMs, 1, curve: Curves.easeOutBack),
+      builder: (context, value, child) => Transform.scale(
+        scale: 0.4 + 0.6 * value,
+        child: Opacity(opacity: value.clamp(0.0, 1.0), child: child),
+      ),
+      child: child,
     );
   }
 }
@@ -1372,6 +1444,7 @@ class QuickActionsGrid extends StatelessWidget {
             _ActionTile(
               icon: Icons.add_card_rounded,
               label: 'Solicitar crédito',
+              index: 0,
               color: const Color(0xFF16B8A6),
               tint: const Color(0xFFE5F8F5),
               onTap: () => context.push('/request-credit'),
@@ -1379,6 +1452,7 @@ class QuickActionsGrid extends StatelessWidget {
             _ActionTile(
               icon: Icons.savings_outlined,
               label: 'Realizar inversión',
+              index: 1,
               color: const Color(0xFF7656C8),
               tint: const Color(0xFFF0ECFA),
               onTap: () => context.push('/simulate-investment'),
@@ -1386,6 +1460,7 @@ class QuickActionsGrid extends StatelessWidget {
             _ActionTile(
               icon: Icons.fact_check_outlined,
               label: 'Revisar buró',
+              index: 2,
               color: const Color(0xFF3979CC),
               tint: const Color(0xFFEAF2FD),
               onTap: () => context.push('/credit-bureau'),
@@ -1393,6 +1468,7 @@ class QuickActionsGrid extends StatelessWidget {
             _ActionTile(
               icon: Icons.receipt_long_rounded,
               label: 'Mis solicitudes',
+              index: 3,
               color: const Color(0xFFE58C39),
               tint: const Color(0xFFFFF2E5),
               onTap: () => context.go('/requests'),
@@ -1400,6 +1476,7 @@ class QuickActionsGrid extends StatelessWidget {
             _ActionTile(
               icon: Icons.calculate_outlined,
               label: 'Simulador',
+              index: 4,
               color: const Color(0xFF3A9B68),
               tint: const Color(0xFFE8F6EE),
               onTap: () => context.push('/simulate-credit'),
@@ -1407,6 +1484,7 @@ class QuickActionsGrid extends StatelessWidget {
             _ActionTile(
               icon: Icons.person_outline_rounded,
               label: 'Mi perfil',
+              index: 5,
               color: const Color(0xFF5B7792),
               tint: const Color(0xFFEDF2F6),
               onTap: () => context.go('/profile'),
@@ -1424,6 +1502,7 @@ class _ActionTile extends StatelessWidget {
     required this.label,
     required this.color,
     required this.tint,
+    required this.index,
     this.onTap,
   });
 
@@ -1431,40 +1510,55 @@ class _ActionTile extends StatelessWidget {
   final String label;
   final Color color;
   final Color tint;
+  final int index;
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Material(
-    key: ValueKey('quick-action-$label'),
-    color: tint,
-    borderRadius: BorderRadius.circular(17),
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(17),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 9),
-        decoration: BoxDecoration(
+  Widget build(BuildContext context) => AppFadeSlideIn(
+    index: index,
+    child: AppTraceBorder(
+      color: color,
+      radius: 17,
+      delay: Duration(milliseconds: 350 + index * 170),
+      duration: const Duration(milliseconds: 1200),
+      waveOrigin: Alignment.center,
+      settledAlpha: 0.28,
+      child: Material(
+        key: ValueKey('quick-action-$label'),
+        color: tint,
+        borderRadius: BorderRadius.circular(17),
+        child: InkWell(
+          onTap: onTap,
           borderRadius: BorderRadius.circular(17),
-          border: Border.all(color: color.withValues(alpha: .10)),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: color, size: 25),
-            const SizedBox(height: 7),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: _navy,
-                fontSize: 10,
-                height: 1.15,
-                fontWeight: FontWeight.w800,
-              ),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 9),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(17),
+              border: Border.all(color: color.withValues(alpha: .10)),
             ),
-          ],
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _StepPop(
+                  delayMs: 450 + index * 170,
+                  child: Icon(icon, color: color, size: 25),
+                ),
+                const SizedBox(height: 7),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: _navy,
+                    fontSize: 10,
+                    height: 1.15,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     ),
@@ -1526,28 +1620,42 @@ class RecentCreditActivity extends StatelessWidget {
             ),
           )
         else
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: _line),
-            ),
-            child: Column(
-              children: [
-                for (var index = 0; index < recent.take(5).length; index++) ...[
-                  _ActivityTile(
-                    request: recent[index],
-                    onTap: () => onOpenRequest(recent[index]),
-                  ),
-                  if (index < recent.take(5).length - 1)
-                    const Divider(
-                      height: 1,
-                      indent: 58,
-                      endIndent: 14,
-                      color: _line,
+          AppTraceBorder(
+            color: _teal,
+            radius: 18,
+            delay: const Duration(milliseconds: 500),
+            duration: const Duration(milliseconds: 1600),
+            waveOrigin: Alignment.topLeft,
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: _line),
+              ),
+              child: Column(
+                children: [
+                  for (
+                    var index = 0;
+                    index < recent.take(5).length;
+                    index++
+                  ) ...[
+                    AppFadeSlideIn(
+                      index: index + 1,
+                      child: _ActivityTile(
+                        request: recent[index],
+                        onTap: () => onOpenRequest(recent[index]),
+                      ),
                     ),
+                    if (index < recent.take(5).length - 1)
+                      const Divider(
+                        height: 1,
+                        indent: 58,
+                        endIndent: 14,
+                        color: _line,
+                      ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
       ],
