@@ -258,9 +258,9 @@
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/features/auth/presentation/screens/splash_page.dart": {
-    "mtime": 1789498410.8316653,
-    "seen": 1794858910.9774253,
-    "ast_hash": "010953096ab5b9f3780caa54df2fab96",
+    "mtime": 1797551982.2424455,
+    "seen": 1797552272.9809308,
+    "ast_hash": "699b828ae148af020752a583a77a641c",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/features/cooperative/data/cooperative_repository.dart": {
@@ -276,9 +276,9 @@
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/features/cooperative/presentation/cooperatives_page.dart": {
-    "mtime": 1789498654.549504,
-    "seen": 1794858910.9774299,
-    "ast_hash": "fe8fb49b64c58d5ca59e59fd28d0dd70",
+    "mtime": 1797552003.0421371,
+    "seen": 1797552272.9809403,
+    "ast_hash": "a151f15e4dfc11f0c4446f9e406e8c68",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/features/credit/data/credit_repository.dart": {
@@ -420,39 +420,21 @@
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/features/welcome/data/models/cooperative_partner.dart": {
-    "mtime": 1786491365.6934419,
-    "seen": 1794858910.9774625,
-    "ast_hash": "256a10c7ff42061426d8f3d9f188e69f",
+    "mtime": 1797551991.7459462,
+    "seen": 1797552272.9810634,
+    "ast_hash": "b6c0702762e31b031db9a0bb55b3eefc",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/features/welcome/presentation/welcome_page.dart": {
-    "mtime": 1790227237.9318185,
-    "seen": 1794858910.9774637,
-    "ast_hash": "87708fed5df108a029b30b54422478c0",
+    "mtime": 1797553376.911327,
+    "seen": 1797553721.5105712,
+    "ast_hash": "b12aea2b234b7ddc8875e07fba791a54",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/features/welcome/presentation/widgets/cooperative_logo_card.dart": {
-    "mtime": 1787936133.2200923,
-    "seen": 1794858910.9774652,
+    "mtime": 1797551991.7475202,
+    "seen": 1797552272.981069,
     "ast_hash": "ab48b8684f696add1f7693319f302292",
-    "semantic_hash": ""
-  },
-  "app_movil_dinerop/lib/features/welcome/presentation/widgets/cooperative_partners_view.dart": {
-    "mtime": 1787726379.1638966,
-    "seen": 1794858910.9774666,
-    "ast_hash": "86d03126c118c2ae8b440cddaef4781c",
-    "semantic_hash": ""
-  },
-  "app_movil_dinerop/lib/features/welcome/presentation/widgets/welcome_identity_view.dart": {
-    "mtime": 1787724418.2300372,
-    "seen": 1794858910.9774675,
-    "ast_hash": "f28e1d6a12fa097741b74b5125619044",
-    "semantic_hash": ""
-  },
-  "app_movil_dinerop/lib/features/welcome/presentation/widgets/welcome_trust_view.dart": {
-    "mtime": 1787724591.572163,
-    "seen": 1794858910.977469,
-    "ast_hash": "5d0dc0442834e61fb9d30aa5c88b6398",
     "semantic_hash": ""
   },
   "app_movil_dinerop/lib/main.dart": {
@@ -522,9 +504,9 @@
     "semantic_hash": ""
   },
   "app_movil_dinerop/pubspec.yaml": {
-    "mtime": 1794893357.106096,
-    "seen": 1794894132.2933443,
-    "ast_hash": "43bd0baa92af5b3e7b0c8a1a62e2fdd2",
+    "mtime": 1797546370.0713556,
+    "seen": 1797552272.981126,
+    "ast_hash": "16531e54c6cd8fadd5a74d9819d15d45",
     "semantic_hash": ""
   },
   "app_movil_dinerop/test/dashboard_responsive_test.dart": {
@@ -5245,8 +5227,8 @@
   },
   ".claude/skills/impeccable/scripts/data/font-index.json": {
     "mtime": 1797543753.7984838,
-    "seen": 1797545517.8035467,
-    "ast_hash": "",
+    "seen": 1797552272.9806433,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/scripts/impeccable": {
@@ -6141,6 +6123,60 @@
     "mtime": 1797543756.058579,
     "seen": 1797545517.8047192,
     "ast_hash": "9825b3515d2902d36b4ef142875bb7dd",
+    "semantic_hash": ""
+  },
+  "app_movil_dinerop/.impeccable/decision/welcome-directions.json": {
+    "mtime": 1797546030.6912227,
+    "seen": 1797552272.9806752,
+    "ast_hash": "e594609f380426f4fb5259acf603193b",
+    "semantic_hash": ""
+  },
+  "app_movil_dinerop/lib/features/welcome/presentation/widgets/cooperative_network.dart": {
+    "mtime": 1797552002.9434733,
+    "seen": 1797552272.9810722,
+    "ast_hash": "c44c56eea3137da47258aa37f898b5b1",
+    "semantic_hash": ""
+  },
+  "app_movil_dinerop/lib/features/welcome/presentation/widgets/welcome_folios.dart": {
+    "mtime": 1797553371.3792698,
+    "seen": 1797553721.510586,
+    "ast_hash": "a5702002cb35e5b6d24bfd01699a418a",
+    "semantic_hash": ""
+  },
+  "app_movil_dinerop/lib/features/welcome/presentation/widgets/welcome_kit.dart": {
+    "mtime": 1797553477.8648999,
+    "seen": 1797553721.5105903,
+    "ast_hash": "39f562659e5544d9eed6e6ad10196275",
+    "semantic_hash": ""
+  },
+  "app_movil_dinerop/.impeccable/decision/welcome-brief.md": {
+    "mtime": 1797546215.864704,
+    "seen": 1797552272.9837034,
+    "ast_hash": "6fe7e58a234f07b942af971d3ec14e1d",
+    "semantic_hash": ""
+  },
+  "app_movil_dinerop/DESIGN.md": {
+    "mtime": 1797553477.8658998,
+    "seen": 1797553721.5131702,
+    "ast_hash": "0de5d62e2c5173454ca2e620187695e4",
+    "semantic_hash": ""
+  },
+  "app_movil_dinerop/PRODUCT.md": {
+    "mtime": 1797545934.4564626,
+    "seen": 1797552272.9837105,
+    "ast_hash": "2f3670802c079a855d3a8e5808b8431d",
+    "semantic_hash": ""
+  },
+  "app_movil_dinerop/assets/fonts/OFL.txt": {
+    "mtime": 1797546311.312762,
+    "seen": 1797552272.9837172,
+    "ast_hash": "f77a6739188f623654c0a7ad6c11f82b",
+    "semantic_hash": ""
+  },
+  "app_movil_dinerop/assets/images/dolarito/dolarito_security.png": {
+    "mtime": 1797553164.9686925,
+    "seen": 1797553721.5134323,
+    "ast_hash": "f2d425dda3139dc243ed83b19600f07e",
     "semantic_hash": ""
   },
   "dinerup-app/package-lock.json": {
